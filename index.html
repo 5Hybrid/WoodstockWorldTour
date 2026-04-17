@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Woodstock's World Tour & The Garden Back Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --korea-lilac: #c8b8d8;
+      --korea-green: #b8d4c0;
+      --taiwan-blush: #f2c4ce;
+      --taiwan-jade: #9dcfb8;
+      --japan-pink: #e8c8dc;
+      --japan-indigo: #b8b8d8;
+      --garden-green: #a8c8a0;
+      --gold: #d4c090;
+      --ink: #756f7d;
+      --soft-ink: #9791a0;
+      --card: rgba(255, 252, 249, 0.56);
+      --shadow: 0 30px 80px rgba(195, 186, 206, 0.16);
+      --shadow-soft: 0 18px 46px rgba(186, 194, 190, 0.12);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --transition: 720ms ease-in-out;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(232, 200, 220, 0.66), transparent 32%),
+        radial-gradient(circle at top right, rgba(200, 184, 216, 0.6), transparent 26%),
+        linear-gradient(180deg, #fffdfa 0%, var(--bg) 48%, #f6f3ed 100%);
+      color: var(--ink);
+      font-family: "Nunito", sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.23;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.6) 0 1px, transparent 1px),
+        radial-gradient(circle at 80% 80%, rgba(184,184,216,0.22) 0 1px, transparent 1px);
+      background-size: 13px 13px, 20px 20px;
+      mix-blend-mode: soft-light;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.1;
+      background:
+        radial-gradient(circle at center, transparent 40%, rgba(126, 114, 142, 0.12) 100%),
+        linear-gradient(120deg, transparent 0 44%, rgba(255,255,255,0.7) 50%, transparent 56%) 0 0 / 320px 320px,
+        linear-gradient(transparent, rgba(255,255,255,0.18));
+      filter: blur(22px);
+      animation: shimmer 24s ease-in-out infinite alternate;
+    }
+    @keyframes shimmer { from { transform: translate3d(-6%, -1%, 0); } to { transform: translate3d(6%, 2%, 0); } }
+    @keyframes drift { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes driftWide { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(10px, -8px, 0); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+    @keyframes glow { 0%, 100% { opacity: 0.42; transform: scale(1); } 50% { opacity: 0.82; transform: scale(1.04); } }
+    @keyframes pulseSeal { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes crackSeal { 0% { transform: scale(1) rotate(0deg); opacity: 1; } 100% { transform: scale(1.15) rotate(7deg); opacity: 0; } }
+    @keyframes scatter { from { transform: translate(var(--x1), var(--y1)) scale(1); opacity: 1; } to { transform: translate(var(--x2), var(--y2)) scale(0.62); opacity: 0; } }
+    @keyframes twinkle { 0%, 100% { opacity: 0.45; transform: scale(0.95); } 50% { opacity: 1; transform: scale(1.1); } }
+    @keyframes countdownGlow { 0%, 100% { box-shadow: 0 0 0 rgba(212, 192, 144, 0.08); } 50% { box-shadow: 0 0 34px rgba(212, 192, 144, 0.18); } }
+    @keyframes routeReveal { from { stroke-dashoffset: 610; opacity: .15; } to { stroke-dashoffset: var(--route-offset); opacity: 1; } }
+    @keyframes floatLeaf { 0% { transform: translate3d(0,0,0) rotate(0deg); opacity: 0; } 12% { opacity: .58; } 50% { transform: translate3d(18px, 24px, 0) rotate(18deg); opacity: .46; } 100% { transform: translate3d(38px, 64px, 0) rotate(36deg); opacity: 0; } }
+    @keyframes pondShimmer { 0%, 100% { opacity: .18; transform: scaleX(1); } 50% { opacity: .36; transform: scaleX(1.08); } }
+    @keyframes blink { 0%, 45%, 48%, 100% { transform: scaleY(1); } 46%, 47% { transform: scaleY(0.08); } }
+    @keyframes headTilt { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-3deg); } 65% { transform: rotate(2deg); } }
+    @keyframes softBounce { 0% { transform: scale(1); } 40% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    @keyframes sway { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(3deg); } }
+    .app-shell {
+      width: min(1440px, calc(100% - 28px));
+      margin: 22px auto;
+      padding: 18px;
+      border-radius: 40px;
+      background: rgba(255, 251, 248, 0.4);
+      backdrop-filter: blur(26px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      position: relative;
+      isolation: isolate;
+    }
+    .app-shell::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: rgba(93, 86, 102, 0.12);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 900ms ease-in-out;
+      z-index: 3;
+    }
+    body.postcard-focus .app-shell::after {
+      opacity: 1;
+    }
+    .mobile-tabs { display: none; gap: 10px; margin-bottom: 16px; }
+    .tab-button {
+      flex: 1; border: 0; border-radius: 999px; padding: 12px 16px;
+      background: rgba(255,255,255,0.58); color: var(--ink); box-shadow: var(--shadow-soft);
+      font: inherit; letter-spacing: 0.02em; transition: transform var(--transition), background var(--transition);
+    }
+    .tab-button.active { background: linear-gradient(120deg, rgba(232,200,220,0.95), rgba(184,212,192,0.95)); transform: translateY(-1px); }
+    .layout { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 22px; min-height: calc(100vh - 84px); }
+    .panel {
+      position: relative; border-radius: var(--radius-xl); padding: 30px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,251,248,0.7), rgba(255,250,247,0.44));
+      border: 1px solid rgba(255, 255, 255, 0.5); box-shadow: var(--shadow-soft);
+    }
+    .panel::before {
+      content: ""; position: absolute; inset: auto -15% -40% auto; width: 220px; height: 220px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.65), transparent 65%); pointer-events: none;
+    }
+    .tour-panel {
+      background:
+        radial-gradient(circle at top left, rgba(200,184,216,0.28), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(184,212,192,0.24), transparent 28%),
+        linear-gradient(180deg, rgba(255,255,255,0.76), rgba(255,255,255,0.44));
+    }
+    .garden-panel {
+      background:
+        radial-gradient(circle at top left, rgba(168,200,160,0.28), transparent 36%),
+        radial-gradient(circle at bottom right, rgba(232,200,220,0.24), transparent 26%),
+        linear-gradient(180deg, rgba(255,255,255,0.74), rgba(255,255,255,0.42));
+    }
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 22px; margin-bottom: 24px; position: relative; z-index: 1;
+    }
+    .title-group h1, .title-group h2 {
+      margin: 0; font-family: "Cormorant Garamond", serif; font-weight: 600; line-height: 0.95; letter-spacing: 0.01em;
+    }
+    .title-group h1 { font-size: clamp(2.3rem, 4vw, 4.3rem); }
+    .title-group h2 { font-size: clamp(2rem, 3vw, 3.3rem); }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,0.62);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.45); color: var(--soft-ink); font-size: 0.84rem; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .status-pills { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .pill {
+      padding: 10px 14px; border-radius: 999px; background: rgba(255,251,248,0.5); backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-soft); font-size: 0.92rem;
+    }
+    .tour-top { display: grid; grid-template-columns: minmax(0, 1.3fr) 320px; gap: 22px; position: relative; z-index: 1; }
+    .map-card, .scene-card, .postcard-wrap, .garden-scene-wrap, .garden-notes, .timeline {
+      border-radius: 30px; background: rgba(255,250,247,0.52); box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255,255,255,0.5); overflow: hidden;
+      position: relative;
+    }
+    .map-card, .scene-card, .garden-scene-wrap {
+      isolation: isolate;
+    }
+    .map-card::after, .scene-card::after, .garden-scene-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at center, transparent 42%, rgba(102, 92, 114, 0.08) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.03), rgba(114, 106, 124, 0.04));
+      pointer-events: none;
+      z-index: 2;
+    }
+    .map-card { padding: 22px; min-height: 360px; }
+    .map-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 12px; }
+    .map-caption { color: var(--soft-ink); font-size: 0.95rem; }
+    .route-progress { min-width: 140px; height: 10px; border-radius: 999px; background: rgba(184, 184, 216, 0.22); overflow: hidden; }
+    .route-progress > span {
+      display: block; height: 100%; width: 0; border-radius: inherit;
+      background: linear-gradient(90deg, rgba(242,196,206,.7), rgba(212,192,144,.8), rgba(184,184,216,.74)); transition: width 1400ms ease-in-out;
+    }
+    .map-svg, .scene-svg, .garden-svg { width: 100%; height: 100%; display: block; }
+    .map-svg *, .scene-svg *, .garden-svg * { stroke-linecap: round; stroke-linejoin: round; }
+    #mapMount, #sceneMount, #gardenMount {
+      position: relative;
+      z-index: 1;
+      border-radius: 24px;
+      overflow: hidden;
+    }
+    .scene {
+      position: relative;
+      min-height: 260px;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      isolation: isolate;
+      background: rgba(255, 251, 248, 0.42);
+    }
+    .scene > div {
+      position: absolute;
+      inset: 0;
+    }
+    .scene-bg { z-index: 1; }
+    .scene-atmosphere { z-index: 2; pointer-events: none; }
+    .scene-midground { z-index: 3; }
+    .scene-characters { z-index: 4; }
+    .scene-foreground { z-index: 5; }
+    .scene-overlay { z-index: 6; pointer-events: none; }
+    .scene-layer-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .scene-layer-svg * {
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .scene-characters {
+      transform: translateZ(0);
+    }
+    .scene-characters .scene-layer-svg {
+      filter: drop-shadow(0 18px 28px rgba(118, 109, 126, 0.12));
+    }
+    .scene-card { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .scene-meta { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+    .scene-title { margin: 0; font-family: "Cormorant Garamond", serif; font-size: 1.6rem; line-height: 1; }
+    .scene-subtitle { margin: 5px 0 0; color: var(--soft-ink); font-size: 0.96rem; }
+    .badge {
+      padding: 10px 13px; border-radius: 20px; background: rgba(255,251,248,0.62);
+      font-size: 0.9rem; text-align: center; min-width: 94px;
+    }
+    .tour-bottom { margin-top: 22px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 22px; position: relative; z-index: 1; }
+    .postcard-wrap {
+      padding: 28px; display: grid; grid-template-columns: 1fr 220px; gap: 26px; align-items: center; min-height: 340px;
+    }
+    .postcard-stage { position: relative; perspective: 2200px; min-height: 280px; display: grid; place-items: center; z-index: 4; }
+    .postcard {
+      position: relative; width: 100%; max-width: 560px; min-height: 280px; transform-style: preserve-3d;
+      transition: transform 1700ms cubic-bezier(.2,.8,.16,1); cursor: pointer;
+      transform: rotate(var(--card-tilt, -1.2deg));
+    }
+    .postcard.flipped { transform: rotate(var(--card-tilt, -1.2deg)) rotateY(180deg) scale(1.01); }
+    .postcard-face {
+      position: absolute; inset: 0; backface-visibility: hidden; border-radius: 30px; padding: 28px 30px 26px;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.46), transparent 30%),
+        linear-gradient(180deg, rgba(255,250,246,0.88), rgba(252,246,242,0.68)),
+        linear-gradient(130deg, rgba(232,200,220,0.08), rgba(184,212,192,0.08));
+      border: 1px solid rgba(255,255,255,0.56); box-shadow: var(--shadow-soft); overflow: hidden;
+    }
+    .postcard-front::before, .postcard-back::before {
+      content: ""; position: absolute; inset: 12px; border-radius: 24px; border: 1px solid rgba(184,184,216,0.16); pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255,255,255,0.15), transparent 35%),
+        radial-gradient(circle at 70% 70%, rgba(184,184,216,0.05), transparent 40%);
+      mix-blend-mode: multiply;
+    }
+    .postcard-back { transform: rotateY(180deg); }
+    .stamp {
+      position: absolute; top: 22px; right: 22px; width: 84px; aspect-ratio: 1; border-radius: 22px;
+      border: 2px dashed rgba(184,184,216,0.26); display: grid; place-items: center; background: rgba(255,248,244,0.48);
+      animation: breathe 8s ease-in-out infinite;
+    }
+    .stamp svg { width: 48px; height: 48px; }
+    .wax-seal {
+      position: absolute; left: 50%; top: calc(50% + 18px); width: 58px; height: 58px; transform: translate(-50%, -50%);
+      border-radius: 50%; background: radial-gradient(circle at 35% 35%, #f7e9ef, #d8bfd6 58%, #c2acc9);
+      box-shadow: 0 16px 30px rgba(184, 184, 216, 0.16); display: grid; place-items: center; z-index: 3;
+      animation: pulseSeal 5s ease-in-out infinite; pointer-events: none;
+    }
+    .wax-seal.cracked { animation: crackSeal 620ms ease-in forwards; }
+    .wax-seal svg { width: 26px; height: 26px; opacity: 0.78; }
+    .postcard-location { font-family: "Cormorant Garamond", serif; font-size: 2rem; margin: 0 0 8px 3px; transform: rotate(-0.4deg); }
+    .postcard-date { color: var(--soft-ink); font-size: 0.94rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 22px; }
+    .postcard-note { max-width: 61ch; line-height: 1.82; font-size: 1.02rem; margin: 0 18px 0 5px; transform: rotate(-0.18deg); text-shadow: 0 0 0.01px rgba(117,111,125,0.9); }
+    .address-lines { position: absolute; right: 24px; bottom: 30px; width: min(45%, 190px); display: grid; gap: 14px; }
+    .address-lines span { display: block; width: 100%; height: 1px; background: rgba(184,184,216,0.45); }
+    .postcard-sidebar { display: grid; gap: 14px; align-content: start; }
+    .postcard-sidebar .hint, .timeline .hint, .garden-notes .hint { color: var(--soft-ink); font-size: 0.92rem; line-height: 1.55; }
+    .letter-card, .countdown-card {
+      padding: 16px 18px; border-radius: 22px; background: rgba(255,250,247,0.62); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4), var(--shadow-soft);
+    }
+    .letter-card h3, .countdown-card h3 { margin: 0 0 6px; font-family: "Cormorant Garamond", serif; font-size: 1.4rem; }
+    .countdown-card { animation: countdownGlow 5s ease-in-out infinite; }
+    .timeline { padding: 18px; display: grid; gap: 12px; align-content: start; }
+    .day-list { display: grid; gap: 10px; max-height: 440px; overflow: auto; padding-right: 4px; }
+    .day-button {
+      border: 0; text-align: left; padding: 15px 17px; border-radius: 22px; background: rgba(255,250,247,0.64);
+      color: var(--ink); font: inherit; box-shadow: var(--shadow-soft);
+      transition: transform var(--transition), background var(--transition), filter var(--transition); position: relative; overflow: hidden;
+    }
+    .day-button:hover:not(:disabled), .day-button:focus-visible:not(:disabled), .garden-chip:hover, .audio-toggle:hover, .interaction-chip:hover { transform: translateY(-4px) scale(1.015); box-shadow: 0 24px 52px rgba(195, 186, 206, 0.16); }
+    .day-button:active:not(:disabled), .garden-chip:active, .audio-toggle:active, .interaction-chip:active { transform: scale(.985); }
+    .day-button.active { background: linear-gradient(135deg, rgba(242,196,206,0.82), rgba(184,212,192,0.82)); }
+    .day-button.future { filter: blur(0.8px) saturate(0.85); opacity: 0.72; cursor: not-allowed; }
+    .day-button .day-label { display: block; font-size: 0.84rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft-ink); margin-bottom: 4px; }
+    .day-button .day-title { display: block; font-size: 1rem; font-weight: 700; }
+    .future-shroud { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(255,255,255,0.25), rgba(184,184,216,0.18)); backdrop-filter: blur(4px); pointer-events: none; }
+    .garden-body { position: relative; z-index: 1; display: grid; gap: 20px; }
+    .garden-scene-wrap { min-height: 470px; padding: 18px; position: relative; overflow: hidden; }
+    .garden-notes { padding: 18px; display: grid; gap: 14px; }
+    .garden-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .garden-chip, .audio-toggle, .interaction-chip {
+      border: 0; border-radius: 20px; padding: 13px 15px; background: rgba(255,250,247,0.66); color: var(--ink);
+      box-shadow: var(--shadow-soft); font: inherit; text-align: left; transition: transform var(--transition), background var(--transition);
+    }
+    .garden-chip.active { background: linear-gradient(140deg, rgba(168,200,160,0.74), rgba(232,200,220,0.68)); }
+    .garden-chip.locked { opacity: 0.52; filter: saturate(0.8); }
+    .audio-toggle { display: inline-flex; justify-content: center; align-items: center; text-align: center; }
+    .scene-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .floating-note {
+      position: absolute; right: 18px; top: 18px; background: rgba(255,250,247,0.66); padding: 12px 16px; border-radius: 20px;
+      box-shadow: var(--shadow-soft); font-size: 0.92rem; color: var(--soft-ink); max-width: 220px; animation: drift 6s ease-in-out infinite;
+    }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    #gardenMount {
+      --parallax-x: 0px;
+      --parallax-y: 0px;
+    }
+    #gardenMount .garden-svg {
+      transform: translate3d(var(--parallax-x), var(--parallax-y), 0);
+      transition: transform 1200ms ease-in-out;
+    }
+    #gardenMount .parallax-back { transform: translate3d(calc(var(--parallax-x) * .25), calc(var(--parallax-y) * .25), 0); }
+    #gardenMount .parallax-mid { transform: translate3d(calc(var(--parallax-x) * .6), calc(var(--parallax-y) * .6), 0); }
+    #gardenMount .parallax-front { transform: translate3d(calc(var(--parallax-x) * 1.1), calc(var(--parallax-y) * 1.1), 0); }
+    #lanterns:hover, #chimes:hover {
+      transform-box: fill-box;
+      transform-origin: center top;
+      animation: sway 3.6s ease-in-out infinite;
+    }
+    .postcard-stage::before {
+      content: "";
+      position: absolute;
+      inset: -30px;
+      background: radial-gradient(circle, rgba(255,255,255,0.5), rgba(140,129,154,0.08) 70%, transparent 100%);
+      opacity: 0;
+      transition: opacity 1000ms ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body.postcard-focus .postcard-stage::before {
+      opacity: 1;
+    }
+    @media (max-width: 1100px) {
+      .tour-top, .tour-bottom { grid-template-columns: 1fr; }
+      .postcard-wrap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 920px) {
+      .mobile-tabs { display: flex; }
+      .layout { grid-template-columns: 1fr; }
+      .panel[data-panel="garden"] { display: none; }
+      .app-shell[data-mobile-view="garden"] .panel[data-panel="tour"] { display: none; }
+      .app-shell[data-mobile-view="garden"] .panel[data-panel="garden"] { display: block; }
+    }
+    @media (max-width: 640px) {
+      .app-shell { width: calc(100% - 18px); padding: 10px; border-radius: 28px; }
+      .panel { padding: 16px; border-radius: 24px; }
+      .panel-header { flex-direction: column; }
+      .status-pills { justify-content: flex-start; }
+      .title-group h1 { font-size: 2.5rem; }
+      .title-group h2 { font-size: 2.2rem; }
+      .garden-grid { grid-template-columns: 1fr; }
+      .floating-note { position: static; margin-bottom: 12px; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="appShell" data-mobile-view="tour">
+    <div class="mobile-tabs" aria-label="View switcher">
+      <button class="tab-button active" data-view="tour">Tour</button>
+      <button class="tab-button" data-view="garden">Garden</button>
+    </div>
+    <div class="layout">
+      <section class="panel tour-panel" data-panel="tour">
+        <div class="panel-header">
+          <div class="title-group">
+            <div class="eyebrow">Woodstock's World Tour</div>
+            <h1>World Tour &amp;<br />The Little Postcards</h1>
+          </div>
+          <div class="status-pills">
+            <div class="pill" id="dayStatus">Day 1</div>
+            <div class="pill" id="locationStatus">Vancouver</div>
+          </div>
+        </div>
+        <div class="tour-top">
+          <div class="map-card">
+            <div class="map-meta">
+              <div class="map-caption" id="mapCaption">The path brightens a little more each day.</div>
+              <div class="route-progress"><span id="routeFill"></span></div>
+            </div>
+            <div id="mapMount" aria-live="polite"></div>
+          </div>
+          <div class="scene-card">
+            <div class="scene-meta">
+              <div>
+                <h3 class="scene-title" id="sceneTitle">Morning departure</h3>
+                <p class="scene-subtitle" id="sceneSubtitle">A soft little beginning in the clouds.</p>
+              </div>
+              <div class="badge" id="activityBadge">Packing petals</div>
+            </div>
+            <div id="sceneMount" style="flex:1; min-height: 260px;"></div>
+          </div>
+        </div>
+        <div class="tour-bottom">
+          <div class="postcard-wrap">
+            <div class="postcard-stage">
+              <div class="postcard" id="postcard" aria-label="Flip postcard">
+                <div class="postcard-face postcard-front" id="postcardFront"></div>
+                <div class="postcard-face postcard-back" id="postcardBack"></div>
+              </div>
+              <div class="wax-seal" id="waxSeal" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none">
+                  <path d="M8 20c4-6 9-9 12-9 7 0 12 5 12 11 0 7-6 10-12 10-7 0-12-5-12-12Z" fill="#fff7fb" opacity=".55"/>
+                  <path d="M13 22c4-2 8-7 11-9M18 27c2-3 6-6 11-8" stroke="#8a7791" stroke-linecap="round" stroke-width="2.2"/>
+                </svg>
+              </div>
+            </div>
+            <aside class="postcard-sidebar">
+              <div class="hint" id="postcardHint">Flip today's postcard to read what Woodstock wrote home.</div>
+              <div class="letter-card" id="letterCard" hidden></div>
+              <div class="countdown-card" id="countdownCard" hidden></div>
+              <button class="audio-toggle" id="audioToggle" type="button">Ambient hush: off</button>
+            </aside>
+          </div>
+          <aside class="timeline">
+            <div class="hint">The trip opens day by day. Future moments stay misty until their date arrives.</div>
+            <div class="day-list" id="dayList"></div>
+          </aside>
+        </div>
+      </section>
+      <section class="panel garden-panel" data-panel="garden">
+        <div class="panel-header">
+          <div class="title-group">
+            <div class="eyebrow">The Garden Back Home</div>
+            <h2>Every day, something blooms</h2>
+          </div>
+          <div class="status-pills">
+            <div class="pill" id="gardenStatus">Seed stirring</div>
+          </div>
+        </div>
+        <div class="garden-body">
+          <div class="garden-scene-wrap" id="gardenSceneWrap">
+            <div class="floating-note" id="gardenFloatingNote">The garden remembers every postcard.</div>
+            <div id="gardenMount" style="height: 100%; min-height: 390px;"></div>
+          </div>
+          <div class="garden-notes">
+            <div class="hint" id="gardenHint">Touch a garden detail to wake a tiny reaction.</div>
+            <div class="garden-grid" id="gardenGrid"></div>
+            <div class="scene-actions">
+              <button class="interaction-chip" id="scatterFireflies" type="button">Scatter fireflies</button>
+              <button class="interaction-chip" id="windChimes" type="button">Ring the chimes</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <script>
+    const START_DATE = new Date("2025-04-28T00:00:00");
+    const TOTAL_DAYS = 17;
+    const STORAGE_KEY = "woodstock-postcards-opened";
+    const BIRTHDAY_STORAGE_KEY = "woodstock-birthday-cake";
+
+    const gardenElements = {
+      seed: { day: 1, label: "Seed" },
+      path: { day: 3, label: "Path" },
+      pond: { day: 4, label: "Pond" },
+      bench: { day: 5, label: "Bench" },
+      lights: { day: 6, label: "Lights" },
+      fireflies: { day: 7, label: "Fireflies" },
+      swing: { day: 8, label: "Swing" },
+      mushrooms: { day: 9, label: "Mushrooms" },
+      wisteria: { day: 12, label: "Wisteria" },
+      tea_set: { day: 13, label: "Tea set" },
+      chimes: { day: 15, label: "Chimes" },
+      lanterns: { day: 16, label: "Lanterns" },
+      full: { day: 17, label: "Full bloom" }
+    };
+
+    const tourStops = [
+      { code: "CAN", label: "Canada", x: 90, y: 128 },
+      { code: "SEL", label: "Seoul", x: 458, y: 148 },
+      { code: "TPE", label: "Taipei", x: 450, y: 254 },
+      { code: "TYO", label: "Tokyo", x: 650, y: 115 }
+    ];
+
+    const sceneData = [
+      {
+        day: 1,
+        title: "Petals packed for takeoff",
+        subtitle: "Vancouver airport feels softer when you travel with a tiny friend.",
+        activity: "Packing petals",
+        location: "Vancouver, Canada",
+        stamp: "cloud",
+        palette: ["#dfe9f7", "#d7d1ef", "#f2d7e4"],
+        landmark: "mountains",
+        skyNote: "The suitcases are mostly snacks and courage.",
+        postcardFront: "A tiny departure gate, a sleepy sky, and one very brave yellow bird.",
+        postcardBack: "Home already feels dearer when you're carrying it in your pocket. Snoopy says every good trip starts with a deep breath and one impossible little dream.",
+        extraLetter: ""
+      },
+      {
+        day: 2,
+        title: "Birthday lights over the clouds",
+        subtitle: "A surprise cake, a ribbon of fireworks, and your name glowing above.",
+        activity: "Cake + fireworks",
+        location: "Somewhere over the Pacific",
+        stamp: "cake",
+        palette: ["#d7d7f3", "#efd2df", "#d2eadb"],
+        landmark: "sky-party",
+        skyNote: "Click the cake in the scene for a birthday sparkle.",
+        postcardFront: "Birthday wishes tucked between moonlight and wingbeats.",
+        postcardBack: "We celebrated above the clouds tonight. The frosting leaned a little to one side, the stars leaned in closer, and everything felt like the sky was trying to write a blessing just for you.",
+        extraLetter: "Longer letter: If birthdays are a kind of map, I hope this year leads you toward gentler mornings, rooms that feel safe, and surprises soft enough to keep."
+      },
+      {
+        day: 3,
+        title: "Lilac arrival in Seoul",
+        subtitle: "The city greets them with palace roofs and wisteria air.",
+        activity: "Hanok wandering",
+        location: "Seoul, Korea",
+        stamp: "roof",
+        palette: ["#e8d9f4", "#cde4d8", "#f6e2eb"],
+        landmark: "seoul",
+        skyNote: "Cherry petals keep landing on Woodstock's head like blessings.",
+        postcardFront: "A palace eave curved like a smile.",
+        postcardBack: "Seoul feels graceful in a way that makes you stand a little taller. Even the rooftops seem to bow when the breeze passes through."
+      },
+      {
+        day: 4,
+        title: "Lantern wishes by the river",
+        subtitle: "Quiet water, paper lanterns, and a promise to remember everything.",
+        activity: "Lantern floating",
+        location: "Seoul, Korea",
+        stamp: "lantern",
+        palette: ["#e6ddf6", "#d3ebdf", "#f6dce6"],
+        landmark: "river",
+        skyNote: "Every lantern carries a word too tender to say out loud.",
+        postcardFront: "The river turned into a page full of little glowing sentences.",
+        postcardBack: "We floated a lantern for home. Snoopy wrote patience. Woodstock wrote joy. I wrote may every return feel as beautiful as every leaving."
+      },
+      {
+        day: 5,
+        title: "Tea steam and soft footsteps",
+        subtitle: "A small teahouse and the kind of afternoon that unfolds slowly.",
+        activity: "Teahouse hush",
+        location: "Seoul, Korea",
+        stamp: "tea",
+        palette: ["#f0e0f1", "#d8ecd8", "#f4d7e2"],
+        landmark: "teahouse",
+        skyNote: "The cups are warm enough to make the window blush.",
+        postcardFront: "Steam curling like handwriting.",
+        postcardBack: "There is a sweetness to shared tea that doesn't need sugar. I think some places are lovely because they make quiet feel full."
+      },
+      {
+        day: 6,
+        title: "Night market glow in Taipei",
+        subtitle: "String lights bloom overhead while the city hums in blush and jade.",
+        activity: "Lantern stroll",
+        location: "Taipei, Taiwan",
+        stamp: "lantern",
+        palette: ["#f4d5de", "#cde5d8", "#e4d7f5"],
+        landmark: "taipei",
+        skyNote: "The little paper lanterns sway like they know a song.",
+        postcardFront: "A pocket of light in a city that knows how to sparkle softly.",
+        postcardBack: "Taipei glows differently than anywhere else. It isn't loud. It's like warmth learned how to become architecture."
+      },
+      {
+        day: 7,
+        title: "Jade rain and umbrella laughter",
+        subtitle: "An afternoon shower turns the streets reflective and kind.",
+        activity: "Umbrella drifting",
+        location: "Taipei, Taiwan",
+        stamp: "rain",
+        palette: ["#dde8f8", "#f0d6e0", "#d5e8de"],
+        landmark: "rain-street",
+        skyNote: "Raindrops keep making the pavement look like silk.",
+        postcardFront: "A city mirrored in puddles.",
+        postcardBack: "We got caught in the rain and didn't rush away. Maybe joy is sometimes just letting weather become part of the memory."
+      },
+      {
+        day: 8,
+        title: "Temple bells in the hillside",
+        subtitle: "Misted steps, incense curls, and a very respectful little bird.",
+        activity: "Temple pause",
+        location: "Jiufen, Taiwan",
+        stamp: "bell",
+        palette: ["#e8dbf0", "#daeada", "#f3dbe7"],
+        landmark: "temple",
+        skyNote: "Even the breeze slows down around the bells.",
+        postcardFront: "A bellrope, a hillside, and the gentlest hush.",
+        postcardBack: "We stood still long enough to hear how carefully the air was moving. The bells didn't ring loudly. They bloomed."
+      },
+      {
+        day: 9,
+        title: "Paper boats at twilight",
+        subtitle: "Little floating wishes gather where the river bends.",
+        activity: "Wish boats",
+        location: "Taipei, Taiwan",
+        stamp: "boat",
+        palette: ["#e4daf4", "#d6e7da", "#f2d8e4"],
+        landmark: "paper-boats",
+        skyNote: "Woodstock insists every boat has its own personality.",
+        postcardFront: "Tiny boats with tiny dreams.",
+        postcardBack: "It's impossible not to root for every little paper boat. I think that's how love works too. You send hope into the current and trust the water to be gentle."
+      },
+      {
+        day: 10,
+        title: "Indigo skies over Shibuya",
+        subtitle: "Tokyo begins in a wash of evening light and drifting signs.",
+        activity: "City lights",
+        location: "Tokyo, Japan",
+        stamp: "city",
+        palette: ["#d8d7f3", "#efdae8", "#d7e9dc"],
+        landmark: "shibuya",
+        skyNote: "Even the crosswalk feels choreographed.",
+        postcardFront: "Tokyo arriving all at once and still somehow softly.",
+        postcardBack: "The city moves like a flock: quick, elegant, and full of invisible choreography. Snoopy says even the sidewalks have rhythm here."
+      },
+      {
+        day: 11,
+        title: "Cat nap in a hidden alley",
+        subtitle: "A tucked-away cafe, a sleeping cat, and a whole hour of peace.",
+        activity: "Cafe pause",
+        location: "Tokyo, Japan",
+        stamp: "cat",
+        palette: ["#ead8e9", "#d6e6d6", "#d8dbf3"],
+        landmark: "cafe",
+        skyNote: "The cat approved of Woodstock immediately.",
+        postcardFront: "The smallest table, the softest afternoon.",
+        postcardBack: "We found a cafe so quiet it felt like stepping inside a held breath. I wish I could fold that feeling and mail it to you."
+      },
+      {
+        day: 12,
+        title: "Wisteria evening by the shrine",
+        subtitle: "Petals overhead and a prayer tied into the railing.",
+        activity: "Shrine wishes",
+        location: "Tokyo, Japan",
+        stamp: "wisteria",
+        palette: ["#ead6ef", "#d9ead6", "#f1dbe5"],
+        landmark: "shrine",
+        skyNote: "The blossoms look like dusk learned to flower.",
+        postcardFront: "Wisteria falling like soft rain.",
+        postcardBack: "We tied a wish at the shrine, not because we were certain it would come true, but because some hopes deserve a place to rest."
+      },
+      {
+        day: 13,
+        title: "Tea for two beneath the blossoms",
+        subtitle: "A low table, porcelain cups, and a garden growing in memory.",
+        activity: "Tea beneath petals",
+        location: "Tokyo, Japan",
+        stamp: "tea",
+        palette: ["#f0dbe8", "#d7ead7", "#d9dcf6"],
+        landmark: "blossom-garden",
+        skyNote: "The cups clink so softly they almost sound shy.",
+        postcardFront: "A tea set waiting under a flowering tree.",
+        postcardBack: "There are some moments that feel already nostalgic while they are happening. Today tasted like one of them."
+      },
+      {
+        day: 14,
+        title: "The last stretch turns golden",
+        subtitle: "The route home glows warmer, slower, dearer.",
+        activity: "Counting stars",
+        location: "Tokyo, Japan",
+        stamp: "star",
+        palette: ["#efe1e5", "#dde8d6", "#dcdcfa"],
+        landmark: "observatory",
+        skyNote: "The countdown begins. Tokyo is close enough to ache a little.",
+        postcardFront: "A sky full of almosts.",
+        postcardBack: "We climbed high enough to see the city become constellations. It made every remaining day feel precious, like pages thinning near the end of a beautiful book."
+      },
+      {
+        day: 15,
+        title: "Chimes in a paper breeze",
+        subtitle: "Wind bells shimmer outside a quiet summer shop.",
+        activity: "Wind bell wishes",
+        location: "Tokyo, Japan",
+        stamp: "chime",
+        palette: ["#e9dcef", "#d7e8da", "#f0d9e6"],
+        landmark: "wind-shop",
+        skyNote: "Touch the chimes in the garden to hear a tiny ring.",
+        postcardFront: "Wind bells painted with little moons.",
+        postcardBack: "The bells answer the breeze like they were expecting it. I think that's one version of peace: being ready to sing when touched gently."
+      },
+      {
+        day: 16,
+        title: "Lantern dusk before the finale",
+        subtitle: "Everything begins to glow as though the city is holding its breath.",
+        activity: "Lantern twilight",
+        location: "Tokyo, Japan",
+        stamp: "lantern",
+        palette: ["#ead8eb", "#d7e6d9", "#d8daf3"],
+        landmark: "lantern-lane",
+        skyNote: "Tomorrow the whole garden will understand why the postcards mattered.",
+        postcardFront: "A lantern lane just before night fully arrives.",
+        postcardBack: "The light tonight feels ceremonial, like the world laying out one last silk ribbon before the final reveal."
+      },
+      {
+        day: 17,
+        title: "Golden hour in full bloom",
+        subtitle: "Tokyo glows, the garden opens completely, and every letter arrives at once.",
+        activity: "Final bloom",
+        location: "Tokyo, Japan",
+        stamp: "sun",
+        palette: ["#f1e1d7", "#d8ead7", "#edd9ea"],
+        landmark: "finale",
+        skyNote: "The whole world seems lit from inside.",
+        postcardFront: "A last postcard warm with golden hour.",
+        postcardBack: "We made it to the final day, and somehow the ending doesn't feel like an ending at all. It feels like everything gentle we carried finally finding its place to bloom.",
+        extraLetter: "Final letter: Thank you for opening this little world day after day. Every map, garden path, and drifting firefly was another way of saying you were loved all along."
+      }
+    ];
+
+    const appState = {
+      currentDay: 1,
+      unlockedDay: 1,
+      opened: {},
+      birthdayCakeTriggered: false,
+      audioPlaying: false,
+      audioContext: null,
+      audioNodes: null,
+      gardenMessage: "The garden remembers every postcard.",
+      fireflyBurst: 0
+    };
+
+    const els = {
+      appShell: document.getElementById("appShell"),
+      dayStatus: document.getElementById("dayStatus"),
+      locationStatus: document.getElementById("locationStatus"),
+      mapCaption: document.getElementById("mapCaption"),
+      routeFill: document.getElementById("routeFill"),
+      mapMount: document.getElementById("mapMount"),
+      sceneTitle: document.getElementById("sceneTitle"),
+      sceneSubtitle: document.getElementById("sceneSubtitle"),
+      activityBadge: document.getElementById("activityBadge"),
+      sceneMount: document.getElementById("sceneMount"),
+      dayList: document.getElementById("dayList"),
+      postcard: document.getElementById("postcard"),
+      postcardFront: document.getElementById("postcardFront"),
+      postcardBack: document.getElementById("postcardBack"),
+      waxSeal: document.getElementById("waxSeal"),
+      postcardHint: document.getElementById("postcardHint"),
+      letterCard: document.getElementById("letterCard"),
+      countdownCard: document.getElementById("countdownCard"),
+      audioToggle: document.getElementById("audioToggle"),
+      gardenStatus: document.getElementById("gardenStatus"),
+      gardenFloatingNote: document.getElementById("gardenFloatingNote"),
+      gardenSceneWrap: document.getElementById("gardenSceneWrap"),
+      gardenMount: document.getElementById("gardenMount"),
+      gardenHint: document.getElementById("gardenHint"),
+      gardenGrid: document.getElementById("gardenGrid"),
+      scatterFireflies: document.getElementById("scatterFireflies"),
+      windChimes: document.getElementById("windChimes"),
+      mobileTabs: [...document.querySelectorAll(".tab-button")]
+    };
+
+    function getUnlockedDay() {
+      const now = new Date();
+      const msPerDay = 1000 * 60 * 60 * 24;
+      const diff = Math.floor((now - START_DATE) / msPerDay) + 1;
+      return Math.max(1, Math.min(TOTAL_DAYS, diff));
+    }
+
+    function loadState() {
+      try {
+        appState.opened = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        appState.opened = {};
+      }
+      appState.birthdayCakeTriggered = localStorage.getItem(BIRTHDAY_STORAGE_KEY) === "1";
+      appState.unlockedDay = getUnlockedDay();
+      appState.currentDay = appState.unlockedDay;
+    }
+
+    function saveOpenedState(day, opened) {
+      appState.opened[day] = opened;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.opened));
+    }
+
+    function getScene(day) {
+      return sceneData[day - 1];
+    }
+
+    function getCurrentStop(day) {
+      if (day <= 2) return "CAN";
+      if (day <= 5) return "SEL";
+      if (day <= 9) return "TPE";
+      return "TYO";
+    }
+
+    function getDaysUntilTokyo(day) {
+      return Math.max(0, 17 - day);
+    }
+
+    function formatTripDate(day) {
+      const d = new Date(START_DATE);
+      d.setDate(d.getDate() + day - 1);
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function renderDayList() {
+      els.dayList.innerHTML = sceneData.map((scene) => {
+        const isUnlocked = scene.day <= appState.unlockedDay;
+        const active = scene.day === appState.currentDay ? "active" : "";
+        const future = isUnlocked ? "" : "future";
+        return `
+          <button class="day-button ${active} ${future}" data-day="${scene.day}" ${isUnlocked ? "" : "disabled"}>
+            <span class="day-label">Day ${scene.day}</span>
+            <span class="day-title">${isUnlocked ? scene.title : "Silhouette of tomorrow"}</span>
+            ${isUnlocked ? "" : '<span class="future-shroud"></span>'}
+          </button>
+        `;
+      }).join("");
+
+      els.dayList.querySelectorAll(".day-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          appState.currentDay = Number(button.dataset.day);
+          refresh();
+        });
+      });
+    }
+
+    function renderStamp(type) {
+      const icons = {
+        cloud: '<path d="M12 27h17c4.5 0 8-2.9 8-7 0-4.2-3.2-7.3-7.3-7.3-.6-5.4-5-9.7-10.5-9.7-4.8 0-8.8 3.3-10 7.7C4.6 11.1 1 14.5 1 19c0 4.4 3.6 8 8 8Z" fill="#C8B8D8"/>',
+        cake: '<rect x="7" y="17" width="26" height="14" rx="5" fill="#F2C4CE"/><path d="M12 17c1-4 4-6 8-6s7 2 8 6" stroke="#D4C090" stroke-width="3" stroke-linecap="round"/><path d="M20 7v6" stroke="#B8B8D8" stroke-width="2.8" stroke-linecap="round"/>',
+        roof: '<path d="M4 18 20 7l16 11" stroke="#B8B8D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 18h22v11H9z" fill="#B8D4C0"/>',
+        lantern: '<path d="M12 7h16v5c0 4-3.6 8-8 8s-8-4-8-8V7Z" fill="#E8C8DC"/><path d="M16 20h8v9h-8z" fill="#D4C090"/>',
+        tea: '<path d="M9 15h17a0 0 0 0 1 0 0v7a8 8 0 0 1-8 8h-1a8 8 0 0 1-8-8v-7a0 0 0 0 1 0 0Z" fill="#B8D4C0"/><path d="M26 16h3.5a4 4 0 1 1 0 8H26" stroke="#B8B8D8" stroke-width="2.5"/>',
+        rain: '<path d="M11 13c1-4 4.6-7 9-7 5.2 0 9.4 4 9.8 9H11Z" fill="#D6E6F7"/><path d="M13 19l-2 5M20 19l-2 6M27 19l-2 5" stroke="#9DCFB8" stroke-width="2.5" stroke-linecap="round"/>',
+        bell: '<path d="M13 9h14l3 18H10l3-18Z" fill="#D4C090"/><path d="M20 9V5" stroke="#B8B8D8" stroke-width="2.5" stroke-linecap="round"/>',
+        boat: '<path d="M7 24h26c-2 5-5 8-13 8s-11-3-13-8Z" fill="#C8B8D8"/><path d="M20 8v16" stroke="#B8B8D8" stroke-width="2.5"/><path d="M20 8c7 2 9 7 9 10-5 0-8-2-9-4Z" fill="#F2C4CE"/>',
+        city: '<path d="M8 31V15h7v16M18 31V9h7v22M28 31V18h5v13" stroke="#B8B8D8" stroke-width="2.5" fill="none"/><circle cx="13" cy="20" r="1.2" fill="#D4C090"/><circle cx="23" cy="15" r="1.2" fill="#D4C090"/>',
+        cat: '<path d="M10 29c0-7 4-12 10-12s10 5 10 12" fill="#E8C8DC"/><path d="m12 18 4-7 4 5 4-5 4 7" stroke="#B8B8D8" stroke-width="2.4" fill="none"/><circle cx="17" cy="24" r="1.3" fill="#6B6A74"/><circle cx="23" cy="24" r="1.3" fill="#6B6A74"/>',
+        wisteria: '<path d="M10 9c5 0 8 3 10 9M28 9c-5 0-8 3-10 9" stroke="#B8B8D8" stroke-width="2.6" stroke-linecap="round"/><circle cx="14" cy="21" r="3" fill="#E8C8DC"/><circle cx="20" cy="26" r="3" fill="#C8B8D8"/><circle cx="26" cy="22" r="3" fill="#E8C8DC"/>',
+        star: '<path d="m20 7 3.4 7 7.6 1.1-5.5 5.3 1.3 7.5L20 24.5l-6.8 3.5 1.3-7.5L9 15.1l7.6-1.1L20 7Z" fill="#D4C090"/>',
+        chime: '<path d="M10 8h20" stroke="#B8B8D8" stroke-width="2.5" stroke-linecap="round"/><path d="M14 8v14m12-14v14" stroke="#9DCFB8" stroke-width="2.5"/><path d="M12 22h4v7h-4zm12 0h4v7h-4z" fill="#E8C8DC"/>',
+        sun: '<circle cx="20" cy="20" r="8" fill="#D4C090"/><path d="M20 5v5M20 30v5M5 20h5M30 20h5M9 9l3 3M28 28l3 3M31 9l-3 3M12 28l-3 3" stroke="#D4C090" stroke-width="2.4" stroke-linecap="round"/>'
+      };
+      return `<svg viewBox="0 0 40 40" fill="none">${icons[type] || icons.cloud}</svg>`;
+    }
+
+    function getPlanePosition(progress) {
+      const segments = [
+        { x: 90, y: 128 },
+        { x: 210, y: 78 },
+        { x: 348, y: 60 },
+        { x: 458, y: 148 },
+        { x: 453, y: 200 },
+        { x: 450, y: 254 },
+        { x: 548, y: 222 },
+        { x: 650, y: 115 }
+      ];
+      const scaled = progress * (segments.length - 1);
+      const index = Math.min(segments.length - 2, Math.floor(scaled));
+      const local = scaled - index;
+      const start = segments[index];
+      const end = segments[index + 1];
+      return {
+        x: start.x + (end.x - start.x) * local,
+        y: start.y + (end.y - start.y) * local
+      };
+    }
+
+    function updateMap(day) {
+      const progress = (day - 1) / (TOTAL_DAYS - 1);
+      const pathD = "M90 128 C180 44, 348 44, 458 148 C456 194, 453 225, 450 254 C522 232, 588 165, 650 115";
+      const revealed = 1 + progress * 600;
+      const routeOffset = Math.max(0, 600 - revealed);
+      const plane = getPlanePosition(progress);
+      const currentStop = getCurrentStop(day);
+
+      els.routeFill.style.width = `${Math.round(progress * 100)}%`;
+      els.mapCaption.textContent = currentStop === "TYO"
+        ? "The dotted trail now hums all the way to Tokyo."
+        : `The path is glowing toward ${tourStops.find((stop) => stop.code === currentStop).label}.`;
+
+      els.mapMount.innerHTML = `
+        <svg class="map-svg" viewBox="0 0 760 340" role="img" aria-label="Illustrated world map with travel route">
+          <defs>
+            <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#083050" flood-opacity=".22" />
+            </filter>
+            <linearGradient id="routeGradient" x1="0%" x2="100%">
+              <stop offset="0%" stop-color="#ffe88a" />
+              <stop offset="50%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#ffe88a" />
+            </linearGradient>
+            <pattern id="mapGrain" width="84" height="84" patternUnits="userSpaceOnUse">
+              <circle cx="16" cy="18" r="1" fill="#ffffff" opacity=".22" />
+              <circle cx="52" cy="26" r=".8" fill="#c8b8d8" opacity=".14" />
+              <circle cx="33" cy="61" r=".9" fill="#ffffff" opacity=".16" />
+              <circle cx="69" cy="67" r=".7" fill="#b8d4c0" opacity=".12" />
+            </pattern>
+          </defs>
+
+          <!-- Ocean background -->
+          <rect x="0" y="0" width="760" height="340" rx="30" fill="#cfe5ea"/>
+          <rect x="0" y="0" width="760" height="340" rx="30" fill="url(#mapGrain)" opacity=".45"/>
+          <!-- Ocean ripple lines -->
+          <path d="M30 105 Q190 92 350 106 Q500 118 660 100" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".18"/>
+          <path d="M30 165 Q210 152 400 165 Q555 177 730 160" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".14"/>
+          <path d="M30 225 Q230 212 420 226 Q570 238 730 220" fill="none" stroke="#ffffff" stroke-width="1" opacity=".11"/>
+          <path d="M30 280 Q240 268 430 282 Q580 295 730 278" fill="none" stroke="#ffffff" stroke-width="1" opacity=".09"/>
+
+          <!-- North America / Canada hint -->
+          <path d="M0 72 C22 50, 64 42, 96 60 C120 74, 130 107, 124 136 C118 162, 100 180, 74 186 C42 192, 6 176, 0 152 Z" fill="#d9e4cd" filter="url(#softShadow)"/>
+          <path d="M0 72 C22 50, 64 42, 96 60 C120 74, 130 107, 124 136 C118 162, 100 180, 74 186 C42 192, 6 176, 0 152 Z" fill="none" stroke="#8c8a93" stroke-width="1.4" opacity=".35"/>
+
+          <!-- South Korea -->
+          <path d="M432 106 C447 95, 478 95, 488 110 C498 125, 496 146, 488 165 C480 182, 463 191, 448 190 C432 189, 419 177, 415 157 C411 137, 416 118, 432 106 Z" fill="#f0d9e8" filter="url(#softShadow)"/>
+          <path d="M432 106 C447 95, 478 95, 488 110 C498 125, 496 146, 488 165 C480 182, 463 191, 448 190 C432 189, 419 177, 415 157 C411 137, 416 118, 432 106 Z" fill="none" stroke="#8c8a93" stroke-width="1.4" opacity=".38"/>
+
+          <!-- Japan - Hokkaido (north island) -->
+          <path d="M672 50 C690 40, 718 41, 726 55 C733 67, 730 83, 715 90 C698 97, 673 91, 666 78 C660 66, 658 59, 672 50 Z" fill="#d9e4cd" filter="url(#softShadow)"/>
+          <path d="M672 50 C690 40, 718 41, 726 55 C733 67, 730 83, 715 90 C698 97, 673 91, 666 78 C660 66, 658 59, 672 50 Z" fill="none" stroke="#8c8a93" stroke-width="1.4" opacity=".38"/>
+
+          <!-- Japan - Honshu (main island, elongated SW to NE) -->
+          <path d="M542 178 C559 164, 580 152, 608 140 C634 129, 662 118, 686 106 C706 96, 723 83, 727 71 C730 61, 720 53, 705 55 C689 57, 667 68, 644 80 C620 92, 596 106, 571 121 C549 133, 532 150, 531 167 C530 179, 536 186, 542 178 Z" fill="#f3e6c0" filter="url(#softShadow)"/>
+          <path d="M542 178 C559 164, 580 152, 608 140 C634 129, 662 118, 686 106 C706 96, 723 83, 727 71 C730 61, 720 53, 705 55 C689 57, 667 68, 644 80 C620 92, 596 106, 571 121 C549 133, 532 150, 531 167 C530 179, 536 186, 542 178 Z" fill="none" stroke="#8c8a93" stroke-width="1.4" opacity=".38"/>
+
+          <!-- Japan - Shikoku -->
+          <path d="M556 160 C569 149, 587 151, 595 163 C601 174, 597 187, 585 191 C572 194, 557 186, 553 174 C550 163, 551 166, 556 160 Z" fill="#f2c4ce" filter="url(#softShadow)"/>
+          <path d="M556 160 C569 149, 587 151, 595 163 C601 174, 597 187, 585 191 C572 194, 557 186, 553 174 C550 163, 551 166, 556 160 Z" fill="none" stroke="#8c8a93" stroke-width="1.2" opacity=".36"/>
+
+          <!-- Japan - Kyushu -->
+          <path d="M527 182 C543 170, 563 172, 572 185 C581 198, 578 215, 566 222 C553 229, 535 222, 527 210 C519 197, 517 191, 527 182 Z" fill="#b8d4c0" filter="url(#softShadow)"/>
+          <path d="M527 182 C543 170, 563 172, 572 185 C581 198, 578 215, 566 222 C553 229, 535 222, 527 210 C519 197, 517 191, 527 182 Z" fill="none" stroke="#8c8a93" stroke-width="1.2" opacity=".36"/>
+
+          <!-- Taiwan -->
+          <path d="M436 229 C448 218, 468 219, 477 233 C486 248, 484 267, 476 280 C467 292, 452 295, 442 286 C431 276, 427 258, 431 241 C432 236, 433 232, 436 229 Z" fill="#e8c8dc" filter="url(#softShadow)"/>
+          <path d="M436 229 C448 218, 468 219, 477 233 C486 248, 484 267, 476 280 C467 292, 452 295, 442 286 C431 276, 427 258, 431 241 C432 236, 433 232, 436 229 Z" fill="none" stroke="#8c8a93" stroke-width="1.4" opacity=".38"/>
+
+          <!-- Route: glow layer -->
+          <path d="${pathD}" fill="none" stroke="#ffffff" stroke-width="10" opacity=".22"/>
+          <!-- Route: animated dashed line -->
+          <path d="${pathD}" fill="none" stroke="url(#routeGradient)" stroke-width="5" stroke-dasharray="8 14" pathLength="600" style="--route-offset:${routeOffset}; animation: routeReveal 4.6s ease-in-out forwards;"/>
+
+          <!-- Tour stop markers -->
+          ${tourStops.map((stop) => `
+            <g transform="translate(${stop.x}, ${stop.y})">
+              <circle r="${stop.code === currentStop ? 13 : 8}" fill="${stop.code === currentStop ? "#d4c090" : "#fffaf7"}" opacity=".96"/>
+              <circle r="${stop.code === currentStop ? 20 : 14}" fill="${stop.code === currentStop ? "#d4c090" : "#ffffff"}" opacity=".18"/>
+              <text y="${stop.y > 200 ? 24 : -15}" text-anchor="middle" font-family="Nunito, sans-serif" font-size="12" font-weight="700" fill="#7a7483">${stop.label}</text>
+            </g>
+          `).join("")}
+
+          <!-- Clouds over the Pacific -->
+          ${[0, 1, 2].map((i) => `
+            <g transform="translate(${152 + i * 150}, ${58 + (i % 2) * 22})" opacity="${0.52 - i * 0.08}" style="animation: driftWide ${18 + i * 4}s ease-in-out infinite;">
+              <ellipse cx="0" cy="0" rx="${42 + i * 5}" ry="${17 + i * 2}" fill="#fffefb"/>
+              <ellipse cx="22" cy="5" rx="${30 + i * 3}" ry="${13 + i}" fill="#fffefb" opacity=".85"/>
+            </g>
+          `).join("")}
+
+          <!-- Moving sprite: original aviator pup + little bird -->
+          <g transform="translate(${plane.x}, ${plane.y})" style="animation: driftWide 8.6s ease-in-out infinite;">
+            <g transform="translate(-22,-12)">
+              <path d="M-5 1c2-7 8-11 14-11 6 0 11 4 12 10 1 7-3 14-11 15-8 1-15-5-15-14Z" fill="#f2d548" stroke="#64596a" stroke-width="2.1"/>
+              <path d="M0 -14 -4 -18M6 -16 6 -21M12 -14 16 -18" stroke="#d7b72d" stroke-width="2.5"/>
+              <circle cx="4" cy="-2" r="1.5" fill="#64596a"/>
+              <path d="M11 0h5l-5 3Z" fill="#c88f54"/>
+              <path d="M2 14v8M8 14v8" stroke="#c88f54" stroke-width="2.1"/>
+            </g>
+            <path d="M0 14c8-15 22-23 39-23 13 0 22 4 28 10 8 8 8 20 2 28-8 11-23 17-40 17C4 46-13 34-13 14S1 0 0 14Z" fill="#f6f2ed" stroke="#64596a" stroke-width="2.3"/>
+            <path d="M11 14c-7 0-15 1-22 5 5 5 14 6 23 3" fill="#d5545c" stroke="#64596a" stroke-width="1.5"/>
+            <path d="M7 17c-10 8-15 14-14 19 7-1 13-5 20-11" fill="#d5545c" stroke="#64596a" stroke-width="1.5"/>
+            <path d="M18 -5c9 0 17 4 22 10 4 6 5 15 1 23-5 9-14 13-24 13-15 0-27-10-27-24 0-13 11-22 28-22Z" fill="#f7f2ed" stroke="#64596a" stroke-width="2.3"/>
+            <path d="M6 -11c2-11 10-18 22-18 10 0 18 5 22 13" fill="#8ca06a" stroke="#64596a" stroke-width="2.1"/>
+            <path d="M21 -27h10" stroke="#8a5d43" stroke-width="2"/>
+            <circle cx="32" cy="0" r="1.6" fill="#64596a"/>
+            <ellipse cx="41" cy="5" rx="4.3" ry="3.1" fill="#64596a"/>
+            <path d="M5 31v13M15 31v13" stroke="#64596a" stroke-width="2.1"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderLandmark(landmark) {
+      const views = {
+        mountains: `
+          <path d="M0 235c62-5 99-58 135-104 36 46 61 72 91 104H0Z" fill="#b8b8d8" opacity=".75"/>
+          <path d="M156 235c47-7 89-61 126-120 40 54 79 91 121 120H156Z" fill="#c8b8d8" opacity=".88"/>
+          <path d="M362 235c48-8 95-45 148-112 53 50 74 82 130 112H362Z" fill="#b8d4c0" opacity=".78"/>
+        `,
+        "sky-party": `
+          <ellipse cx="320" cy="245" rx="210" ry="48" fill="#ffffff" opacity=".35"/>
+          <path d="M170 240h290" stroke="#ffffff" stroke-width="5" opacity=".38" stroke-linecap="round"/>
+          <g id="birthdayCake" style="cursor:pointer">
+            <rect x="278" y="182" width="84" height="46" rx="16" fill="#fff9fb"/>
+            <path d="M292 182c6-14 19-21 28-21 9 0 22 7 28 21" stroke="#d4c090" stroke-width="6" stroke-linecap="round"/>
+            <path d="M320 152v22" stroke="#b8b8d8" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="320" cy="147" r="8" fill="#fff7dd"/>
+          </g>
+        `,
+        seoul: `
+          <path d="M150 225h340v36H150Z" fill="#bfd7c3"/>
+          <path d="M180 225v-70h54v70m118 0v-70h54v70" fill="#f7f2eb"/>
+          <path d="M166 160 207 132l42 28m104 0 41-28 42 28" stroke="#6f7286" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M214 125c42 0 67 18 106 18s65-18 107-18" stroke="#b8b8d8" stroke-width="6" stroke-linecap="round"/>
+        `,
+        river: `
+          <ellipse cx="320" cy="263" rx="250" ry="45" fill="#d6e6f8" opacity=".72"/>
+          <path d="M95 249c59-24 142-29 225-17 64 9 132 21 225 9" stroke="#ffffff" stroke-width="6" opacity=".38" stroke-linecap="round"/>
+          <g opacity=".9">
+            <rect x="188" y="162" width="16" height="62" rx="8" fill="#f4efe8"/>
+            <rect x="436" y="150" width="16" height="74" rx="8" fill="#f4efe8"/>
+          </g>
+        `,
+        teahouse: `
+          <path d="M170 236h300v18H170Z" fill="#bfd7c3"/>
+          <rect x="205" y="154" width="230" height="82" rx="14" fill="#f6f0eb"/>
+          <path d="M190 162 320 118l130 44" stroke="#727487" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M250 202h42m58 0h42" stroke="#b8b8d8" stroke-width="7" stroke-linecap="round"/>
+        `,
+        taipei: `
+          <path d="M308 232v-126" stroke="#7d7f90" stroke-width="8" stroke-linecap="round"/>
+          <path d="M280 132h56m-48 28h40m-32 28h24" stroke="#9dcfb8" stroke-width="7" stroke-linecap="round"/>
+          <ellipse cx="308" cy="102" rx="42" ry="20" fill="#b8b8d8"/>
+          <path d="M126 240h388" stroke="#bfd7c3" stroke-width="10" stroke-linecap="round"/>
+        `,
+        "rain-street": `
+          <path d="M90 248c78-31 199-34 266-30 59 4 114 16 194 10" stroke="#d6e6f7" stroke-width="58" opacity=".65" stroke-linecap="round"/>
+          <path d="M196 215v-88m90 88v-120m93 120v-74" stroke="#b8b8d8" stroke-width="18" stroke-linecap="round" opacity=".5"/>
+        `,
+        temple: `
+          <path d="M165 235h312v18H165Z" fill="#c0d8c3"/>
+          <path d="M176 182 321 116l142 66" stroke="#76798c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="222" y="182" width="198" height="54" rx="12" fill="#f8f4ee"/>
+          <path d="M269 140c22 5 34 8 52 8s33-3 51-8" stroke="#b8b8d8" stroke-width="6" stroke-linecap="round"/>
+        `,
+        "paper-boats": `
+          <ellipse cx="320" cy="262" rx="255" ry="50" fill="#d5e6f2" opacity=".72"/>
+          ${[150, 218, 286, 364, 442].map((x, index) => `
+            <g transform="translate(${x}, ${218 + (index % 2) * 16}) rotate(${index % 2 ? -6 : 6})">
+              <path d="M0 24h52c-4 10-11 16-26 16S4 34 0 24Z" fill="${index % 2 ? "#e8c8dc" : "#c8b8d8"}"/>
+              <path d="M26 0v25" stroke="#b8b8d8" stroke-width="3"/>
+              <path d="M26 0c12 4 18 10 18 15-10 0-15-3-18-6Z" fill="#ffffff" opacity=".72"/>
+            </g>
+          `).join("")}
+        `,
+        shibuya: `
+          <path d="M150 245c95-46 165-47 340 0" stroke="#f7f3ee" stroke-width="54" opacity=".8" stroke-linecap="round"/>
+          <path d="M202 238v-106m78 106v-144m78 144v-96m77 96v-132" stroke="#b8b8d8" stroke-width="26" stroke-linecap="round" opacity=".62"/>
+        `,
+        cafe: `
+          <rect x="176" y="138" width="288" height="104" rx="22" fill="#f7f4ee"/>
+          <path d="M188 160h264" stroke="#e8c8dc" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="248" cy="228" r="18" fill="#e8c8dc"/>
+          <path d="M354 222h58" stroke="#b8b8d8" stroke-width="8" stroke-linecap="round"/>
+        `,
+        shrine: `
+          <path d="M208 242v-108m223 108v-108" stroke="#f4efe8" stroke-width="18" stroke-linecap="round"/>
+          <path d="M181 144h278" stroke="#b8b8d8" stroke-width="16" stroke-linecap="round"/>
+          <path d="M218 128h196" stroke="#d4c090" stroke-width="10" stroke-linecap="round"/>
+          <path d="M106 98c42 0 42 64 84 64m264-64c-42 0-42 64-84 64" stroke="#e8c8dc" stroke-width="12" stroke-linecap="round" opacity=".72"/>
+        `,
+        "blossom-garden": `
+          <ellipse cx="320" cy="266" rx="260" ry="44" fill="#cbe0cb"/>
+          <path d="M168 230c18-84 43-122 86-122 43 0 70 39 66 122" stroke="#7d7f90" stroke-width="10" stroke-linecap="round"/>
+          <path d="M356 230c18-84 43-122 86-122 43 0 70 39 66 122" stroke="#7d7f90" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="258" cy="128" r="42" fill="#e8c8dc" opacity=".8"/>
+          <circle cx="446" cy="128" r="42" fill="#e8c8dc" opacity=".8"/>
+        `,
+        observatory: `
+          <ellipse cx="320" cy="255" rx="220" ry="46" fill="#dae8df"/>
+          <path d="M260 240c11-56 34-92 60-92 26 0 48 36 60 92" stroke="#f7f4ee" stroke-width="16" stroke-linecap="round"/>
+          <ellipse cx="320" cy="154" rx="90" ry="34" fill="#c8b8d8" opacity=".72"/>
+        `,
+        "wind-shop": `
+          <rect x="186" y="146" width="268" height="94" rx="18" fill="#f7f4ef"/>
+          <path d="M178 160h284" stroke="#b8b8d8" stroke-width="8" stroke-linecap="round"/>
+          ${[230, 290, 350, 410].map((x, i) => `
+            <g transform="translate(${x}, 160)">
+              <path d="M0 0v42" stroke="#9dcfb8" stroke-width="3"/>
+              <circle cx="0" cy="12" r="9" fill="${i % 2 ? "#e8c8dc" : "#d4c090"}"/>
+              <path d="M-6 43h12v22h-12z" fill="#ffffff" opacity=".75"/>
+            </g>
+          `).join("")}
+        `,
+        "lantern-lane": `
+          <path d="M178 248h284" stroke="#d7e6d9" stroke-width="66" stroke-linecap="round" opacity=".74"/>
+          ${[220, 280, 340, 400].map((x) => `
+            <g transform="translate(${x}, 118)">
+              <path d="M0 0v46" stroke="#f7f2eb" stroke-width="4"/>
+              <rect x="-18" y="12" width="36" height="48" rx="14" fill="#f3d3dc"/>
+            </g>
+          `).join("")}
+        `,
+        finale: `
+          <ellipse cx="320" cy="260" rx="270" ry="52" fill="#cde2c7"/>
+          <path d="M144 236c56-66 113-112 176-112 61 0 117 45 176 112" stroke="#7d7f90" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="230" cy="128" r="48" fill="#e8c8dc" opacity=".84"/>
+          <circle cx="410" cy="128" r="48" fill="#e8c8dc" opacity=".84"/>
+          ${[200, 250, 390, 440].map((x) => `<circle cx="${x}" cy="178" r="8" fill="#d4c090" opacity=".82"/>`).join("")}
+        `
+      };
+      return `<g filter="url(#sceneShadow)">${views[landmark] || views.mountains}</g>`;
+    }
+
+    function renderCharacters(isBirthday) {
+      return `
+        <ellipse cx="292" cy="276" rx="64" ry="11" fill="#64596a" opacity=".08"/>
+
+        <!-- Little bird companion -->
+        <g transform="translate(248, 240)" style="animation: driftWide 9.2s ease-in-out infinite;">
+          <line x1="-4" y1="-28" x2="-7" y2="-38" stroke="#d7b72d" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="0" y1="-29" x2="0" y2="-40" stroke="#d7b72d" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="4" y1="-28" x2="7" y2="-37" stroke="#d7b72d" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="0" cy="-19" rx="13" ry="12" fill="#f2d548" stroke="#64596a" stroke-width="2"/>
+          <rect x="-10" y="-8" width="20" height="16" rx="6" fill="#f2d548" stroke="#64596a" stroke-width="2"/>
+          <circle cx="-4" cy="-21" r="2.4" fill="#64596a"/>
+          <polygon points="7,-19 14,-17 7,-15" fill="#c88f54"/>
+          <path d="M-10 -4 L-17 -8 L-14 0 Z" fill="#ebcd45"/>
+          <path d="M10 -4 L17 -8 L14 0 Z" fill="#ebcd45"/>
+          <line x1="-4" y1="8" x2="-6" y2="18" stroke="#c88f54" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="-6" y1="18" x2="-10" y2="18" stroke="#c88f54" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="-6" y1="18" x2="-5" y2="22" stroke="#c88f54" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="4" y1="8" x2="6" y2="18" stroke="#c88f54" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="6" y1="18" x2="10" y2="18" stroke="#c88f54" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="6" y1="18" x2="7" y2="22" stroke="#c88f54" stroke-width="2.5" stroke-linecap="round"/>
+          ${isBirthday ? '<ellipse cx="0" cy="-38" rx="4" ry="6" fill="#f2c4ce" opacity=".85"/><circle cx="0" cy="-44" r="2.5" fill="#f2c4ce"/>' : ""}
+        </g>
+
+        <!-- Aviator pup -->
+        <g transform="translate(318, 228)" style="animation: driftWide 8.4s ease-in-out infinite;">
+          <rect x="-16" y="-4" width="32" height="28" rx="10" fill="#f7f2ed" stroke="#64596a" stroke-width="2.2"/>
+          <rect x="-16" y="-4" width="20" height="18" rx="6" fill="#6a6270"/>
+          <ellipse cx="-3" cy="6" rx="12" ry="10" fill="#f7f2ed"/>
+          <ellipse cx="2" cy="-26" rx="22" ry="20" fill="#f7f2ed" stroke="#64596a" stroke-width="2.2"/>
+          <path d="M-16 -38 C-24 -30, -26 -12, -22 0 C-18 10, -10 8, -11 -2 C-12 -12, -10 -30, -16 -38 Z" fill="#6a6270"/>
+          <path d="M-8 -39c2-11 11-18 23-18 11 0 19 5 24 14" fill="#8ca06a" stroke="#64596a" stroke-width="2.1"/>
+          <path d="M9 -54h10" stroke="#8a5d43" stroke-width="2"/>
+          <circle cx="-7" cy="-28" r="2.9" fill="#64596a" style="animation: blink 7.4s ease-in-out infinite; transform-origin: -7px -28px;"/>
+          <ellipse cx="14" cy="-20" rx="7" ry="4.5" fill="#64596a"/>
+          <path d="M-10 2 Q2 8 14 2" stroke="#d5545c" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M-12 7 C-22 10, -28 11, -33 16" stroke="#d5545c" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="-10" cy="24" rx="7" ry="5" fill="#f7f2ed"/>
+          <ellipse cx="10" cy="24" rx="7" ry="5" fill="#f7f2ed"/>
+          ${isBirthday ? '<path d="M18 -48 L14 -36 M26 -43 L20 -36 M30 -32 L22 -30" stroke="#f5d840" stroke-width="2.5" stroke-linecap="round"/>' : ""}
+        </g>
+      `;
+    }
+
+    function renderForeground(landmark, isFinale) {
+      const baseFlowers = Array.from({ length: 12 }, (_, i) => {
+        const x = 40 + i * 52;
+        const y = i % 2 ? 295 : 305;
+        const fill = i % 3 === 0 ? "#e8c8dc" : i % 3 === 1 ? "#c8b8d8" : "#b8d4c0";
+        return `<g transform="translate(${x}, ${y})"><circle r="10" fill="${fill}" opacity=".78"/><circle cy="10" r="8" fill="#ffffff" opacity=".38"/></g>`;
+      }).join("");
+
+      const puddles = landmark === "rain-street"
+        ? '<ellipse cx="188" cy="286" rx="44" ry="13" fill="#ffffff" opacity=".28"/><ellipse cx="412" cy="294" rx="38" ry="11" fill="#ffffff" opacity=".24"/>'
+        : "";
+
+      const finalGlow = isFinale
+        ? '<ellipse cx="320" cy="280" rx="210" ry="36" fill="#fff4d6" opacity=".44"/><circle cx="560" cy="80" r="24" fill="#fff3cf" opacity=".72" style="animation: glow 4s ease-in-out infinite;"/>'
+        : "";
+
+      return `<g>${baseFlowers}${puddles}${finalGlow}</g>`;
+    }
+
+    function renderAtmosphere(day) {
+      const petals = Array.from({ length: 12 }, (_, i) => {
+        const x = 80 + i * 42;
+        const y = 50 + (i % 4) * 28;
+        return `<ellipse cx="${x}" cy="${y}" rx="6" ry="3.5" fill="${i % 2 ? "#ffffff" : "#f7e4ee"}" opacity=".5" transform="rotate(${(i % 3) * 24} ${x} ${y})" />`;
+      }).join("");
+
+      const stars = day >= 10 ? Array.from({ length: 14 }, (_, i) => {
+        const x = 60 + i * 38;
+        const y = 38 + (i % 3) * 18;
+        return `<circle cx="${x}" cy="${y}" r="${i % 2 ? 1.7 : 2.4}" fill="#fffdf8" opacity=".8" style="animation: twinkle ${2 + i * 0.15}s ease-in-out infinite;"/>`;
+      }).join("") : "";
+
+      const rain = day === 7 ? Array.from({ length: 16 }, (_, i) => {
+        const x = 54 + i * 34;
+        return `<path d="M${x} 40l-10 24" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".52"/>`;
+      }).join("") : "";
+
+      return `<g>${petals}${stars}${rain}</g>`;
+    }
+
+    function renderFireworks() {
+      return Array.from({ length: 5 }, (_, i) => {
+        const x = 108 + i * 96;
+        const y = 54 + (i % 2) * 28;
+        const color = i % 2 ? "#f7ecff" : "#fff3d8";
+        return `
+          <g style="animation: glow ${3 + i * 0.4}s ease-in-out infinite;">
+            <circle cx="${x}" cy="${y}" r="4" fill="${color}" />
+            ${Array.from({ length: 8 }, (_, j) => {
+              const angle = (Math.PI * 2 * j) / 8;
+              const x2 = x + Math.cos(angle) * 18;
+              const y2 = y + Math.sin(angle) * 18;
+              return `<path d="M${x} ${y} L${x2} ${y2}" stroke="${color}" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`;
+            }).join("")}
+          </g>
+        `;
+      }).join("");
+    }
+
+    function getSceneBlueprint(scene) {
+      const lightingPreset = scene.scene?.lighting?.preset
+        || (scene.day <= 2 ? "sunrise" : scene.day <= 9 ? "day" : scene.day <= 16 ? "sunset" : "golden");
+      const lightingMap = {
+        sunrise: { type: "sunrise", tint: "rgba(232, 200, 220, 0.16)", vignette: 0.16, glow: 0.1 },
+        day: { type: "day", tint: "rgba(184, 212, 192, 0.1)", vignette: 0.12, glow: 0.06 },
+        sunset: { type: "sunset", tint: "rgba(232, 200, 220, 0.2)", vignette: 0.22, glow: 0.12 },
+        golden: { type: "sunset", tint: "rgba(212, 192, 144, 0.2)", vignette: 0.26, glow: 0.16 },
+        night: { type: "night", tint: "rgba(184, 184, 216, 0.22)", vignette: 0.3, glow: 0.1 }
+      };
+      return {
+        id: scene.id || `day-${String(scene.day).padStart(2, "0")}`,
+        location: scene.location,
+        emotionalTone: scene.scene?.emotionalTone || (scene.day === 2 ? "celebration" : scene.day === 17 ? "release" : "longing"),
+        lighting: {
+          ...lightingMap[lightingPreset],
+          ...(scene.scene?.lighting || {}),
+          sky: scene.scene?.lighting?.sky || scene.palette
+        },
+        composition: {
+          bg: scene.scene?.composition?.bg || "soft gradient sky",
+          atmosphere: scene.scene?.composition?.atmosphere || ["petals"],
+          midground: scene.scene?.composition?.midground || { key: scene.landmark },
+          foreground: scene.scene?.composition?.foreground || ["props"],
+          overlay: scene.scene?.composition?.overlay || ["vignette"]
+        },
+        characters: {
+          pose: scene.scene?.characters?.pose || "standing-close",
+          interaction: scene.scene?.characters?.interaction || "bird-near-pup",
+          anchor: scene.scene?.characters?.anchor || "center",
+          scale: scene.scene?.characters?.scale || (scene.day === 17 ? 1.08 : 1)
+        },
+        motion: {
+          ambient: scene.scene?.motion?.ambient || "drift",
+          character: scene.scene?.motion?.character || "breathe-blink",
+          highlight: scene.scene?.motion?.highlight || "gentle-glow"
+        },
+        focalPoint: scene.scene?.focalPoint || "characters center frame"
+      };
+    }
+
+    function renderSceneDefs(blueprint) {
+      const [c1, c2, c3] = blueprint.lighting.sky;
+      return `
+        <defs>
+          <linearGradient id="sceneSky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${c1}" />
+            <stop offset="55%" stop-color="${c2}" />
+            <stop offset="100%" stop-color="${c3}" />
+          </linearGradient>
+          <radialGradient id="sceneVignette" cx="50%" cy="45%" r="75%">
+            <stop offset="45%" stop-color="#000000" stop-opacity="0" />
+            <stop offset="100%" stop-color="#6c6674" stop-opacity="${blueprint.lighting.vignette}" />
+          </radialGradient>
+          <filter id="sceneShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#B8B8D8" flood-opacity=".18" />
+          </filter>
+        </defs>
+      `;
+    }
+
+    function renderSceneSvg(content, blueprint, className = "") {
+      return `
+        <svg class="scene-layer-svg ${className}" viewBox="0 0 640 340" role="presentation" aria-hidden="true">
+          ${renderSceneDefs(blueprint)}
+          ${content}
+        </svg>
+      `;
+    }
+
+    function renderSceneBg(blueprint) {
+      const glowOpacity = Math.max(0.08, blueprint.lighting.glow);
+      return `
+        <rect x="0" y="0" width="640" height="340" rx="28" fill="url(#sceneSky)"/>
+        <ellipse cx="120" cy="54" rx="72" ry="34" fill="#ffffff" opacity="${glowOpacity + 0.1}" />
+        <ellipse cx="538" cy="70" rx="92" ry="42" fill="#ffffff" opacity="${glowOpacity}" />
+        <ellipse cx="312" cy="58" rx="120" ry="30" fill="#ffffff" opacity=".08" />
+        <path d="M0 245c87-20 156-28 233-28 96 0 150 13 243 17 69 3 118-5 164-18v124H0Z" fill="#ffffff" opacity=".06"/>
+      `;
+    }
+
+    function renderSceneAtmosphereLayer(day, blueprint, isBirthday) {
+      const specialSkyName = isBirthday ? '<text x="320" y="72" text-anchor="middle" font-size="28" font-family="Cormorant Garamond, serif" fill="#fffdf8" opacity=".88">For You</text>' : "";
+      return `
+        ${renderAtmosphere(day)}
+        ${isBirthday ? renderFireworks() : ""}
+        ${specialSkyName}
+      `;
+    }
+
+    function renderSceneMidground(blueprint) {
+      return renderLandmark(blueprint.composition.midground.key);
+    }
+
+    function renderSceneCharactersLayer(blueprint, isBirthday) {
+      const scale = blueprint.characters.scale || 1;
+      return `<g transform="translate(320 170) scale(${scale}) translate(-320 -170)">${renderCharacters(isBirthday)}</g>`;
+    }
+
+    function renderSceneForegroundLayer(blueprint, isFinale) {
+      return renderForeground(blueprint.composition.midground.key, isFinale);
+    }
+
+    function renderSceneOverlayLayer(blueprint, isFinale) {
+      const tint = blueprint.lighting.tint || "rgba(255,255,255,0.08)";
+      const glow = isFinale ? `<circle cx="560" cy="80" r="26" fill="#fff3cf" opacity=".48" style="animation: glow 4.8s ease-in-out infinite;"/>` : "";
+      return `
+        <rect x="0" y="0" width="640" height="340" rx="28" fill="${tint}" />
+        ${glow}
+        <rect x="0" y="0" width="640" height="340" rx="28" fill="url(#sceneVignette)" />
+      `;
+    }
+
+    function renderScene(day) {
+      const scene = getScene(day);
+      const blueprint = getSceneBlueprint(scene);
+      els.dayStatus.textContent = `Day ${scene.day}`;
+      els.locationStatus.textContent = scene.location.split(",")[0];
+      els.sceneTitle.textContent = scene.title;
+      els.sceneSubtitle.textContent = scene.subtitle;
+      els.activityBadge.textContent = scene.activity;
+
+      const isBirthday = day === 2;
+      const isFinale = day === 17;
+      const daysUntilTokyo = getDaysUntilTokyo(day);
+
+      if (day >= 14 && day < 17) {
+        els.countdownCard.hidden = false;
+        els.countdownCard.innerHTML = `<h3>${daysUntilTokyo} day${daysUntilTokyo === 1 ? "" : "s"} until Tokyo ★</h3><div class="hint">The route is thinning into something precious.</div>`;
+      } else if (isFinale) {
+        els.countdownCard.hidden = false;
+        els.countdownCard.innerHTML = `<h3>Tokyo ★ arrived</h3><div class="hint">The final day is open, warm, and softly golden.</div>`;
+      } else {
+        els.countdownCard.hidden = true;
+        els.countdownCard.innerHTML = "";
+      }
+
+      els.sceneMount.innerHTML = `
+        <div class="scene" data-scene-id="${blueprint.id}" aria-label="${scene.title}">
+          <div class="scene-bg">${renderSceneSvg(renderSceneBg(blueprint), blueprint, "scene-bg-svg")}</div>
+          <div class="scene-atmosphere">${renderSceneSvg(renderSceneAtmosphereLayer(day, blueprint, isBirthday), blueprint, "scene-atmosphere-svg")}</div>
+          <div class="scene-midground">${renderSceneSvg(renderSceneMidground(blueprint), blueprint, "scene-midground-svg")}</div>
+          <div class="scene-characters">${renderSceneSvg(renderSceneCharactersLayer(blueprint, isBirthday), blueprint, "scene-characters-svg")}</div>
+          <div class="scene-foreground">${renderSceneSvg(renderSceneForegroundLayer(blueprint, isFinale), blueprint, "scene-foreground-svg")}</div>
+          <div class="scene-overlay">${renderSceneSvg(renderSceneOverlayLayer(blueprint, isFinale), blueprint, "scene-overlay-svg")}</div>
+        </div>
+      `;
+
+      if (isBirthday) {
+        const cake = document.getElementById("birthdayCake");
+        if (cake) {
+          cake.addEventListener("click", triggerBirthdayCake);
+        }
+      }
+    }
+
+    function handlePostcard(day) {
+      const scene = getScene(day);
+      const opened = Boolean(appState.opened[day]);
+      const specialLetter = scene.extraLetter;
+      const tilt = ((day % 5) - 2) * 0.65;
+
+      els.postcard.classList.toggle("flipped", opened);
+      els.postcard.style.setProperty("--card-tilt", `${tilt}deg`);
+      document.body.classList.toggle("postcard-focus", opened);
+      els.postcardFront.innerHTML = `
+        <div class="stamp">${renderStamp(scene.stamp)}</div>
+        <h3 class="postcard-location">${scene.location}</h3>
+        <p class="postcard-date">Day ${scene.day} · ${formatTripDate(scene.day)}</p>
+        <p class="postcard-note">${scene.postcardFront}</p>
+        <div class="address-lines">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      `;
+      els.postcardBack.innerHTML = `
+        <h3 class="postcard-location">Message Back Home</h3>
+        <p class="postcard-date">${scene.activity}</p>
+        <p class="postcard-note">${scene.postcardBack}</p>
+      `;
+
+      els.waxSeal.style.display = opened ? "none" : "grid";
+      els.postcardHint.textContent = opened
+        ? "The postcard stays open now, like a page you've already trusted."
+        : "Tap the wax seal and turn the card over when you're ready.";
+
+      if (specialLetter) {
+        els.letterCard.hidden = false;
+        els.letterCard.innerHTML = `<h3>${day === 17 ? "Final letter" : "Birthday letter"}</h3><div class="hint">${specialLetter}</div>`;
+      } else {
+        els.letterCard.hidden = true;
+        els.letterCard.innerHTML = "";
+      }
+    }
+
+    function renderStringLights() {
+      return `
+        <g id="lights" style="cursor:pointer">
+          <path d="M82 124c66-30 113-34 168-24s111 18 170 1" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".68"/>
+          ${[118, 164, 210, 258, 306, 354, 402].map((x, i) => `
+            <circle cx="${x}" cy="${125 + (i % 2 ? 7 : -4)}" r="8" fill="${i % 2 ? "#f4ebc8" : "#f5dae4"}" opacity=".8" style="animation: glow ${3 + i * 0.2}s ease-in-out infinite;"/>
+          `).join("")}
+        </g>
+      `;
+    }
+
+    function renderLanterns() {
+      return `
+        <g id="lanterns" style="cursor:pointer">
+          ${[88, 408].map((x) => `
+            <g transform="translate(${x}, 118)">
+              <path d="M0 0v44" stroke="#f7f2ea" stroke-width="4"/>
+              <rect x="-18" y="10" width="36" height="48" rx="16" fill="#f2c4ce" opacity=".86" style="animation: drift 4.6s ease-in-out infinite;"/>
+            </g>
+          `).join("")}
+        </g>
+      `;
+    }
+
+    function renderWisteria() {
+      return `
+        <g id="wisteria" style="cursor:pointer">
+          <path d="M78 90c70 0 82 46 112 46m120-46c-70 0-82 46-112 46" stroke="#7f8478" stroke-width="8" stroke-linecap="round"/>
+          ${[128, 154, 178, 322, 346, 370].map((x, i) => `
+            <g transform="translate(${x}, ${118 + (i % 2) * 8})">
+              <circle cx="0" cy="0" r="12" fill="${i % 2 ? "#e8c8dc" : "#c8b8d8"}" opacity=".88"/>
+              <circle cx="6" cy="18" r="10" fill="${i % 2 ? "#c8b8d8" : "#e8c8dc"}" opacity=".84"/>
+              <circle cx="0" cy="36" r="8" fill="#e8c8dc" opacity=".8"/>
+            </g>
+          `).join("")}
+        </g>
+      `;
+    }
+
+    function renderGardenFireflies(day) {
+      const burst = appState.fireflyBurst > 0;
+      return `
+        <g id="fireflies" style="cursor:pointer">
+          ${Array.from({ length: day >= 17 ? 14 : 8 }, (_, i) => {
+            const x = 84 + (i * 44) % 320;
+            const y = 128 + (i % 4) * 42;
+            const attrs = burst
+              ? `style="--x1:0px;--y1:0px;--x2:${(i % 2 ? -1 : 1) * (20 + i * 4)}px;--y2:${(i % 3 ? -1 : 1) * (14 + i * 3)}px;animation: scatter 1200ms ease-in-out forwards;"`
+              : `style="animation: driftWide ${8.6 + i * 0.6}s ease-in-out infinite ${i * 0.16}s;"`;
+            return `
+              <g transform="translate(${x}, ${y})" ${attrs}>
+                <circle r="${i % 2 ? 7 : 6}" fill="#fff5b9" opacity=".16"/>
+                <circle r="${i % 2 ? 3.6 : 3}" fill="#fff5b9" opacity=".88" style="animation: twinkle ${4.2 + i * 0.3}s ease-in-out infinite;"/>
+              </g>
+            `;
+          }).join("")}
+        </g>
+      `;
+    }
+
+    function renderGardenFlowers(day) {
+      const total = Math.min(28, 8 + day);
+      return Array.from({ length: total }, (_, i) => {
+        const x = 48 + (i * 33) % 404;
+        const y = 336 + (i % 5) * 12;
+        const fill = i % 3 === 0 ? "#e8c8dc" : i % 3 === 1 ? "#c8b8d8" : "#b8d4c0";
+        const petal = i % 2 ? 10 : 8;
+        return `<g transform="translate(${x}, ${y}) rotate(${(i % 5) * 7 - 12})" filter="url(#gardenShadow)">
+          <path d="M0 0c3-${petal} ${petal-2}-${petal} ${petal} 0c-${petal/2} 7-${petal/2} ${petal+7} 0 ${petal+10}c${petal/2}-4 ${petal/2}-11 0-${petal+10}Z" fill="${fill}" opacity=".82"/>
+          <path d="M0 0c-${petal} 2-${petal+2} ${petal-1} 0 ${petal+4}c${petal-1}-3 ${petal+1}-9 0-${petal+4}Z" fill="#ffffff" opacity=".22"/>
+        </g>`;
+      }).join("");
+    }
+
+    function buildGardenSvg(unlockedKeys, day) {
+      const has = (key) => unlockedKeys.includes(key);
+      const fireflies = has("fireflies") ? renderGardenFireflies(day) : "";
+      const lanterns = has("lanterns") ? renderLanterns() : "";
+      const lights = has("lights") ? renderStringLights() : "";
+      const wisteria = has("wisteria") ? renderWisteria() : "";
+      const fullBloom = has("full") ? '<rect x="0" y="0" width="500" height="420" fill="url(#gardenGold)" opacity=".18"/>' : "";
+
+      return `
+        <svg class="garden-svg" viewBox="0 0 500 420" role="img" aria-label="Garden that grows across the journey">
+          <defs>
+            <linearGradient id="gardenSky" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#edf3ed"/>
+              <stop offset="55%" stop-color="#f7edf3"/>
+              <stop offset="100%" stop-color="#e7efe7"/>
+            </linearGradient>
+            <linearGradient id="gardenGold" x1="0%" y1="0%" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff5df"/>
+              <stop offset="100%" stop-color="#f0e0ba"/>
+            </linearGradient>
+            <filter id="gardenShadow" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#A8C8A0" flood-opacity=".24" />
+            </filter>
+            <pattern id="gardenGrain" width="70" height="70" patternUnits="userSpaceOnUse">
+              <circle cx="10" cy="14" r=".8" fill="#ffffff" opacity=".2" />
+              <circle cx="38" cy="40" r=".9" fill="#b8b8d8" opacity=".1" />
+              <circle cx="56" cy="17" r=".7" fill="#ffffff" opacity=".16" />
+            </pattern>
+          </defs>
+          <rect x="0" y="0" width="500" height="420" rx="30" fill="url(#gardenSky)"/>
+          <rect x="0" y="0" width="500" height="420" rx="30" fill="url(#gardenGrain)" opacity=".46"/>
+          ${fullBloom}
+          <g class="parallax-back">
+            <ellipse cx="250" cy="340" rx="230" ry="74" fill="#cfe2c9"/>
+            <ellipse cx="250" cy="354" rx="194" ry="46" fill="#b9d4b3" opacity=".76"/>
+            ${Array.from({ length: 6 }, (_, i) => `
+              <ellipse cx="${70 + i * 68}" cy="${92 + (i % 2) * 12}" rx="${34 + (i % 3) * 5}" ry="${18 + (i % 2) * 3}" fill="#ffffff" opacity=".38" style="animation: driftWide ${16 + i * 2}s ease-in-out infinite ${i * 0.3}s;" />
+            `).join("")}
+          </g>
+          <g class="parallax-mid">
+            ${has("seed") ? '<g id="seed" style="cursor:pointer"><ellipse cx="247" cy="301" rx="16" ry="10" fill="#d4c090"/><circle cx="252" cy="298" r="4" fill="#fff8ed" opacity=".55"/></g>' : ""}
+            ${has("path") ? '<g id="path"><path d="M251 420c-18-77-43-96-80-119 18-12 36-20 58-23 28-4 56 2 84 17-48 26-73 46-62 125Z" fill="#f7f1e8" opacity=".88"/><path d="M229 303c-10 4-20 9-31 16M250 322c-9 5-16 11-21 20M272 301c11 4 20 10 28 16" stroke="#e6dacb" stroke-width="8" opacity=".8"/></g>' : ""}
+            ${has("pond") ? '<g id="pond" style="cursor:pointer"><path d="M73 319c9-24 35-37 62-36 23 0 41 9 52 22 9 11 10 26 1 38-11 14-33 22-57 21-33-1-61-11-67-30-2-5 0-10 9-15Z" fill="#d5e8f4"/><path d="M90 312c11-10 26-14 42-13 16 1 28 6 37 15 7 6 6 11-1 14-8 4-21 6-35 5-18-1-35-7-45-16" fill="#ffffff" opacity=".22"/><ellipse cx="121" cy="316" rx="44" ry="10" fill="#ffffff" opacity=".24" style="animation: pondShimmer 7s ease-in-out infinite;"/></g>' : ""}
+            ${has("bench") ? '<g id="bench" style="cursor:pointer"><path d="M296 290c17-2 42-2 80 0" stroke="#8f9586" stroke-width="8"/><path d="M304 310c19-1 40-1 64 0" stroke="#8f9586" stroke-width="8"/><path d="M312 290c-2 17-2 32 0 46m52-46c2 17 2 32 0 46" stroke="#8f9586" stroke-width="6"/></g>' : ""}
+            ${lights}
+            ${has("swing") ? '<g id="swing" style="cursor:pointer"><path d="M394 194c0-82-34-132-80-132" stroke="#7f8478" stroke-width="8"/><path d="M314 62c-44 0-80 50-80 132" stroke="#7f8478" stroke-width="8"/><path d="M248 174c-2 27-1 52 0 78m50-78c2 29 2 54 0 78" stroke="#e8c8dc" stroke-width="4"/><path d="M238 250c20-5 49-5 72 0" stroke="#f6f1ea" stroke-width="10"/></g>' : ""}
+            ${has("mushrooms") ? '<g id="mushrooms" style="cursor:pointer"><path d="M87 349c3-15 16-26 31-28 12-1 24 4 32 13 5 6 6 11 3 15Z" fill="#e8c8dc"/><path d="M101 348v22m31-22v22" stroke="#f8f5ef" stroke-width="8"/></g>' : ""}
+            ${wisteria}
+            ${has("tea_set") ? '<g id="tea_set" style="cursor:pointer"><ellipse cx="265" cy="318" rx="38" ry="16" fill="#f6f2ea"/><path d="M244 312h22a0 0 0 0 1 0 0v10a10 10 0 0 1-10 10h-2a10 10 0 0 1-10-10v-10a0 0 0 0 1 0 0Z" fill="#ffffff"/><path d="M267 314h8a6 6 0 1 1 0 12h-8" stroke="#b8b8d8" stroke-width="2.5"/><path d="M285 314h18" stroke="#d4c090" stroke-width="6"/></g>' : ""}
+            ${has("chimes") ? '<g id="chimes" style="cursor:pointer"><path d="M124 78h82" stroke="#8c9188" stroke-width="5"/><path d="M140 78v48m24-48v38m24-38v45m24-45v34" stroke="#b8d4c0" stroke-width="3.6"/><path d="M133 126h14v28h-14zm48-2h14v30h-14z" fill="#e8c8dc"/></g>' : ""}
+            ${lanterns}
+            ${Array.from({ length: 10 }, (_, i) => `
+              <ellipse cx="${72 + i * 38}" cy="${62 + (i % 3) * 18}" rx="5" ry="2.6" fill="${i % 2 ? "#f7e4ee" : "#ffffff"}" opacity=".44" style="animation: floatLeaf ${12 + i}s ease-in-out infinite ${i * .5}s;" />
+            `).join("")}
+            ${Array.from({ length: 6 }, (_, i) => `
+              <g transform="translate(${74 + i * 62}, ${210 + (i % 2) * 18})" opacity=".9">
+                <path d="M-18 24c2-30 17-48 43-54 19-5 37 0 50 14 11 11 15 24 9 34-8 14-29 20-54 20-27 0-48-4-58-14-5-5-6-11-2-20 2-5 5-10 12-18Z" fill="${i % 2 ? "#d7e7d4" : "#cfe0cb"}"/>
+                <path d="M6 40c2-22 7-42 15-57" stroke="#8f9586" stroke-width="5"/>
+              </g>
+            `).join("")}
+          </g>
+          <g class="parallax-front">
+            ${fireflies}
+            ${renderGardenFlowers(day)}
+          </g>
+        </svg>
+      `;
+    }
+    
+    function renderGarden(day) {
+      const unlockedKeys = Object.entries(gardenElements)
+        .filter(([, value]) => value.day <= day)
+        .map(([key]) => key);
+
+      const status = unlockedKeys[unlockedKeys.length - 1];
+      els.gardenStatus.textContent = gardenElements[status].label;
+      els.gardenFloatingNote.textContent = day === 17
+        ? "Every postcard has turned into a blossom."
+        : day >= 12
+          ? "The garden is starting to feel like a remembered afternoon."
+          : "The garden remembers every postcard.";
+      els.gardenHint.textContent = day >= 15
+        ? "Touch the chimes, lights, or fireflies. The garden answers softly."
+        : "Each unlocked detail wakes a tiny animation when you touch it.";
+
+      els.gardenMount.innerHTML = buildGardenSvg(unlockedKeys, day);
+      attachGardenInteractions();
+
+      els.gardenGrid.innerHTML = Object.entries(gardenElements).map(([key, value]) => {
+        const unlocked = value.day <= day;
+        return `
+          <button class="garden-chip ${unlocked ? "active" : "locked"}" data-chip="${key}" ${unlocked ? "" : "disabled"}>
+            ${value.label}
+          </button>
+        `;
+      }).join("");
+
+      els.gardenGrid.querySelectorAll(".garden-chip.active").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const label = gardenElements[chip.dataset.chip].label;
+          appState.gardenMessage = `${label} rustled for a second, like it noticed you.`;
+          els.gardenFloatingNote.textContent = appState.gardenMessage;
+          pulseGardenElement(chip.dataset.chip);
+        });
+      });
+    }
+
+    function pulseGardenElement(id) {
+      const node = document.getElementById(id);
+      if (!node) return;
+      node.style.transformOrigin = "center";
+      node.style.transition = "transform 680ms ease-in-out";
+      node.style.transform = "scale(1.05)";
+      window.setTimeout(() => {
+        node.style.transform = "scale(1)";
+      }, 620);
+    }
+
+    function playGardenPluck() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = appState.audioContext || new AudioContext();
+      if (!appState.audioContext) {
+        appState.audioContext = ctx;
+      }
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 520;
+      gain.gain.value = 0.0001;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const now = ctx.currentTime;
+      gain.gain.exponentialRampToValueAtTime(0.018, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
+      osc.start(now);
+      osc.stop(now + 0.45);
+    }
+
+    function triggerFireflyScatter() {
+      appState.fireflyBurst += 1;
+      refreshGardenOnly();
+      window.setTimeout(() => {
+        appState.fireflyBurst = 0;
+        refreshGardenOnly();
+      }, 900);
+    }
+
+    function playChime() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = appState.audioContext || new AudioContext();
+      if (!appState.audioContext) {
+        appState.audioContext = ctx;
+      }
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = 880;
+      gain.gain.value = 0.0001;
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      const now = ctx.currentTime;
+      gain.gain.exponentialRampToValueAtTime(0.05, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+      osc.start(now);
+      osc.stop(now + 1.3);
+    }
+
+    function attachGardenInteractions() {
+      const interactions = [
+        ["seed", "The seed stirred. The soil looked pleased."],
+        ["pond", "A ripple widened across the pond."],
+        ["bench", "The bench looked suddenly ready for company."],
+        ["lights", "The garden lights brightened, then softened again."],
+        ["swing", "The swing moved once, as if remembering someone."],
+        ["mushrooms", "The mushrooms puffed up with woodland pride."],
+        ["wisteria", "The wisteria dropped a few sleepy petals."],
+        ["tea_set", "The tea set seemed to warm by itself."],
+        ["chimes", "The chimes answered with a tiny silver note."],
+        ["lanterns", "The lanterns swayed in a small rosy hush."],
+        ["fireflies", "The fireflies scattered and then found one another again."]
+      ];
+
+      interactions.forEach(([id, message]) => {
+        const node = document.getElementById(id);
+        if (!node) return;
+        node.addEventListener("click", () => {
+          appState.gardenMessage = message;
+          els.gardenFloatingNote.textContent = message;
+          playGardenPluck();
+          if (id === "fireflies") triggerFireflyScatter();
+          if (id === "chimes") playChime();
+          pulseGardenElement(id);
+        });
+      });
+    }
+
+    function triggerBirthdayCake() {
+      appState.birthdayCakeTriggered = true;
+      localStorage.setItem(BIRTHDAY_STORAGE_KEY, "1");
+      els.sceneSubtitle.textContent = "The cake answered with a burst of fireworks and a very happy sky.";
+      const cake = document.getElementById("birthdayCake");
+      if (cake) {
+        cake.style.transformOrigin = "center";
+        cake.style.transition = "transform 500ms ease-in-out";
+        cake.style.transform = "scale(1.08)";
+      }
+      renderScene(2);
+      handlePostcard(2);
+    }
+
+    function renderPostcardInteraction() {
+      els.postcard.addEventListener("click", () => {
+        const day = appState.currentDay;
+        const isOpen = Boolean(appState.opened[day]);
+        if (!isOpen) {
+          document.body.classList.add("postcard-focus");
+          els.waxSeal.classList.add("cracked");
+          window.setTimeout(() => {
+            els.waxSeal.classList.remove("cracked");
+            saveOpenedState(day, true);
+            handlePostcard(day);
+          }, 1050);
+        } else {
+          saveOpenedState(day, false);
+          handlePostcard(day);
+        }
+      });
+    }
+
+    function initGardenParallax() {
+      const wrap = els.gardenSceneWrap;
+      if (!wrap) return;
+      wrap.addEventListener("mousemove", (event) => {
+        const rect = wrap.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+        const y = ((event.clientY - rect.top) / rect.height - 0.5) * 10;
+        els.gardenMount.style.setProperty("--parallax-x", `${x}px`);
+        els.gardenMount.style.setProperty("--parallax-y", `${y}px`);
+      });
+      wrap.addEventListener("mouseleave", () => {
+        els.gardenMount.style.setProperty("--parallax-x", "0px");
+        els.gardenMount.style.setProperty("--parallax-y", "0px");
+      });
+    }
+
+    function renderMobileTabs() {
+      els.mobileTabs.forEach((button) => {
+        button.addEventListener("click", () => {
+          els.mobileTabs.forEach((tab) => tab.classList.toggle("active", tab === button));
+          els.appShell.dataset.mobileView = button.dataset.view;
+        });
+      });
+    }
+
+    function initAudio() {
+      if (!appState.audioContext) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const master = ctx.createGain();
+        master.gain.value = 0;
+        master.connect(ctx.destination);
+
+        const osc1 = ctx.createOscillator();
+        const osc2 = ctx.createOscillator();
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const filter = ctx.createBiquadFilter();
+
+        osc1.type = "sine";
+        osc2.type = "triangle";
+        osc1.frequency.value = 196;
+        osc2.frequency.value = 294;
+        filter.type = "lowpass";
+        filter.frequency.value = 520;
+        lfo.frequency.value = 0.08;
+        lfoGain.gain.value = 30;
+        lfo.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(master);
+
+        osc1.start();
+        osc2.start();
+        lfo.start();
+
+        appState.audioContext = ctx;
+        appState.audioNodes = { master, osc1, osc2, lfo };
+      }
+    }
+
+    async function toggleAudio() {
+      initAudio();
+      if (!appState.audioContext) return;
+      if (appState.audioContext.state === "suspended") {
+        await appState.audioContext.resume();
+      }
+      appState.audioPlaying = !appState.audioPlaying;
+      const gain = appState.audioNodes.master.gain;
+      gain.cancelScheduledValues(appState.audioContext.currentTime);
+      gain.linearRampToValueAtTime(appState.audioPlaying ? 0.03 : 0, appState.audioContext.currentTime + 0.9);
+      els.audioToggle.textContent = `Ambient hush: ${appState.audioPlaying ? "on" : "off"}`;
+    }
+
+    function refreshGardenOnly() {
+      renderGarden(appState.currentDay);
+    }
+
+    function refresh() {
+      renderDayList();
+      updateMap(appState.currentDay);
+      renderScene(appState.currentDay);
+      handlePostcard(appState.currentDay);
+      renderGarden(appState.currentDay);
+    }
+
+    function bindEvents() {
+      renderPostcardInteraction();
+      renderMobileTabs();
+      initGardenParallax();
+      els.audioToggle.addEventListener("click", toggleAudio);
+      els.scatterFireflies.addEventListener("click", triggerFireflyScatter);
+      els.scatterFireflies.addEventListener("click", playGardenPluck);
+      els.windChimes.addEventListener("click", playGardenPluck);
+      els.windChimes.addEventListener("click", playChime);
+      els.windChimes.addEventListener("click", () => {
+        appState.gardenMessage = "The wind chimes answered with a tiny silver note.";
+        els.gardenFloatingNote.textContent = appState.gardenMessage;
+      });
+    }
+
+    loadState();
+    refresh();
+    bindEvents();
+  </script>
+
+  <!-- ========================= PIXEL SPRITE SYSTEM ========================= -->
+  <style>
+    .sprite-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      overflow: hidden;
+    }
+    .sprite {
+      position: absolute;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 2px 3px rgba(70, 60, 90, 0.18));
+    }
+    .sprite-grid {
+      display: grid;
+      grid-auto-rows: var(--px, 3px);
+      grid-auto-columns: var(--px, 3px);
+      grid-template-columns: repeat(var(--cols), var(--px, 3px));
+      grid-template-rows: repeat(var(--rows), var(--px, 3px));
+      line-height: 0;
+    }
+    .sprite-grid i {
+      display: block;
+      width: var(--px, 3px);
+      height: var(--px, 3px);
+    }
+    /* pixel palette */
+    .p-K { background: #1e1e22; }
+    .p-W { background: #ffffff; }
+    .p-R { background: #d94040; }
+    .p-D { background: #8f2626; }
+    .p-P { background: #ffcbd4; }
+    .p-Y { background: #f7ce3a; }
+    .p-O { background: #e58a1e; }
+    .p-G { background: #6c7a48; }
+    .p-N { background: #b68b52; }
+    .p-S { background: #ffd84d; box-shadow: 0 0 4px #ffe066; }
+    .p-Z { background: #8a7fa0; }
+    /* character frame containers */
+    .sprite-anim { position: relative; }
+    .sprite-anim > .sprite-grid {
+      position: absolute; top: 0; left: 0;
+      opacity: 0;
+    }
+    .sprite-anim.walk > .sprite-grid:nth-child(1) { animation: spriteFrameA 0.5s steps(1) infinite; }
+    .sprite-anim.walk > .sprite-grid:nth-child(2) { animation: spriteFrameB 0.5s steps(1) infinite; }
+    .sprite-anim.flutter > .sprite-grid:nth-child(1) { animation: spriteFrameA 0.28s steps(1) infinite; }
+    .sprite-anim.flutter > .sprite-grid:nth-child(2) { animation: spriteFrameB 0.28s steps(1) infinite; }
+    @keyframes spriteFrameA {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes spriteFrameB {
+      0%, 49% { opacity: 0; }
+      50%, 100% { opacity: 1; }
+    }
+    /* motion paths */
+    @keyframes walkRight {
+      0%   { transform: translateX(0) scaleX(1); }
+      48%  { transform: translateX(calc(100vw - 80px)) scaleX(1); }
+      50%  { transform: translateX(calc(100vw - 80px)) scaleX(-1); }
+      98%  { transform: translateX(0) scaleX(-1); }
+      100% { transform: translateX(0) scaleX(1); }
+    }
+    @keyframes patrol {
+      0%, 100% { transform: translateX(0) scaleX(1); }
+      45%      { transform: translateX(180px) scaleX(1); }
+      50%      { transform: translateX(180px) scaleX(-1); }
+      95%      { transform: translateX(0) scaleX(-1); }
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+    @keyframes flutter {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25%      { transform: translate(6px, -10px) rotate(-4deg); }
+      50%      { transform: translate(14px, 2px) rotate(2deg); }
+      75%      { transform: translate(6px, -6px) rotate(-2deg); }
+    }
+    @keyframes sleepZ {
+      0%   { transform: translate(0, 0) scale(0.8); opacity: 0; }
+      15%  { opacity: 0.9; }
+      100% { transform: translate(16px, -28px) scale(1.1); opacity: 0; }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.4; transform: scale(0.9) rotate(0deg); }
+      50%      { opacity: 1; transform: scale(1.2) rotate(12deg); }
+    }
+    /* placements */
+    .spr-walker { bottom: 14px; left: 0; animation: walkRight 32s linear infinite; }
+    .spr-walker .inner { animation: bob 0.5s ease-in-out infinite; }
+    .spr-ace    { top: 70px; right: 6vw; animation: patrol 14s ease-in-out infinite; }
+    .spr-ace .inner { animation: bob 0.45s ease-in-out infinite; }
+    .spr-doghouse-1 { bottom: 14px; right: 3vw; }
+    .spr-doghouse-2 { bottom: 14px; right: calc(3vw + 80px); }
+    .spr-sleeper    { bottom: 14px; right: calc(3vw + 160px); }
+    .spr-sleeper .zs { position: absolute; top: -8px; right: 6px; }
+    .spr-sleeper .zs span {
+      position: absolute;
+      color: #8a7fa0;
+      font: 700 10px "Cormorant Garamond", serif;
+      animation: sleepZ 2.4s ease-out infinite;
+    }
+    .spr-sleeper .zs span:nth-child(2) { animation-delay: 0.8s; }
+    .spr-sleeper .zs span:nth-child(3) { animation-delay: 1.6s; }
+    .spr-woodstock-1 { top: 40%; left: 4vw; animation: flutter 4.4s ease-in-out infinite; }
+    .spr-woodstock-2 { bottom: 30%; right: 12vw; animation: flutter 5.1s ease-in-out infinite 0.6s; }
+    .spr-dancer      { top: 30%; left: 44%; }
+    .spr-dancer .inner { animation: bob 0.7s ease-in-out infinite; }
+    .spr-dancer .stars i {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: #ffd84d;
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: starTwinkle 1.8s ease-in-out infinite;
+    }
+    .spr-dancer .stars i:nth-child(1) { top: -6px;  left: 42px; animation-delay: 0s; }
+    .spr-dancer .stars i:nth-child(2) { top: 6px;   left: 54px; animation-delay: 0.4s; }
+    .spr-dancer .stars i:nth-child(3) { top: 18px;  left: 62px; animation-delay: 0.8s; }
+    @media (max-width: 860px) {
+      .spr-ace, .spr-dancer, .spr-woodstock-2 { display: none; }
+      .spr-doghouse-1, .spr-doghouse-2, .spr-sleeper { display: none; }
+    }
+  </style>
+
+  <div class="sprite-layer" aria-hidden="true" id="spriteLayer"></div>
+
+  <script>
+    // ======= PIXEL SPRITE DATA =======
+    // Legend:  . transparent  K black  W white  R red  D dark-red  P pink
+    //          Y yellow  O orange  G green  N brown  S star  Z z-color
+
+    const SPRITES = {
+      // --- SNOOPY walk cycle (front-facing) ---
+      snoopy_a: [
+        "....KKKKK....",
+        "...KWWWWWK...",
+        ".KKKWWWWWKKK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWKWWWKWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWKKKWWWK.",
+        ".KWWWWKWWWWK.",
+        "..KKKKKKKKK..",
+        "...KRRRRRK...",
+        "..KWWWWWWWK..",
+        "..KWWWWWWWK..",
+        "..KKW...WKK..",
+        "..K.K...K.K..",
+      ],
+      snoopy_b: [
+        "....KKKKK....",
+        "...KWWWWWK...",
+        ".KKKWWWWWKKK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWKWWWKWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWKKKWWWK.",
+        ".KWWWWKWWWWK.",
+        "..KKKKKKKKK..",
+        "...KRRRRRK...",
+        "..KWWWWWWWK..",
+        "..KWWWWWWWK..",
+        "..KWW...WWK..",
+        "..KK.....KK..",
+      ],
+      // --- FLYING ACE (pilot helmet + scarf) ---
+      ace_a: [
+        "....GGGGG....",
+        "...GNGGGNG...",
+        "..GGNNNNNGG..",
+        ".GWWWWWWWWWG.",
+        ".KWWWWWWWWWK.",
+        ".KWWKWWWKWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWKKKWWWK.",
+        ".KWWWWKWWWWK.",
+        "..KKKKKKKKK..",
+        "RRRKRRRRRKRRR",
+        "..KWWWWWWWK..",
+        "..KWWWWWWWK..",
+        "..KKW...WKK..",
+        "..K.K...K.K..",
+      ],
+      ace_b: [
+        "....GGGGG....",
+        "...GNGGGNG...",
+        "..GGNNNNNGG..",
+        ".GWWWWWWWWWG.",
+        ".KWWWWWWWWWK.",
+        ".KWWKWWWKWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWKKKWWWK.",
+        ".KWWWWKWWWWK.",
+        "..KKKKKKKKK..",
+        "RRRKRRRRRKRRR",
+        "..KWWWWWWWK..",
+        "..KWWWWWWWK..",
+        "..KWW...WWK..",
+        "..KK.....KK..",
+      ],
+      // --- DANCING / CELEBRATING Snoopy ---
+      dancer: [
+        "K...KKKKK..K.",
+        ".KKKWWWWWKK..",
+        ".KWWWWWWWWWK.",
+        ".KWKWWWKWWWK.",
+        ".KWWWWWWWWWK.",
+        ".KWWWKKKWWWK.",
+        ".KWWWWKWWWWK.",
+        "..KKKKKKKKK..",
+        "..KRRRRRRK...",
+        ".KWWWWWWWWK..",
+        "KWWWKWWKWWWK.",
+        ".KKWWWWWWKK..",
+        "..K.K..K.K...",
+        "..KK....KK...",
+        ".............",
+      ],
+      // --- WOODSTOCK flutter frames ---
+      woodstock_a: [
+        "...YYY..",
+        "..YYYYY.",
+        ".YYYYYY.",
+        "YKYYYYYY",
+        ".YYYYYY.",
+        "..YYYYY.",
+        "...YYY..",
+        "...YYY..",
+        "..O.O...",
+      ],
+      woodstock_b: [
+        "YY.YYY..",
+        ".YYYYY..",
+        ".YYYYYY.",
+        "YKYYYYY.",
+        ".YYYYYYY",
+        "..YYYYY.",
+        "...YYY..",
+        "...YYY..",
+        "..O.O...",
+      ],
+      // --- RED DOGHOUSE (empty) ---
+      doghouse: [
+        "......RR......",
+        ".....RRRR.....",
+        "....RRRRRR....",
+        "...RRRRRRRR...",
+        "..RRRRRRRRRR..",
+        ".RRRRRRRRRRRR.",
+        "RRRRRRRRRRRRRR",
+        "DDDDDDDDDDDDDD",
+        "DDKKKKKKKKKKDD",
+        "DDKRRRRRRRRKDD",
+        "DDKR......RKDD",
+        "DDKR......RKDD",
+        "DDKRRRRRRRRKDD",
+        "DDDDDDDDDDDDDD",
+        "DDDDDDDDDDDDDD",
+      ],
+      // --- SLEEPING SNOOPY on doghouse ---
+      sleeper: [
+        "..............",
+        ".......KKKK...",
+        "....KKKWWWWKK.",
+        "...KWWWWWWWWK.",
+        "...KWWKWKWWKK.",
+        "....KWWWWWWK..",
+        "....KKKKKKK...",
+        "....RRRRR.....",
+        ".....RRRR.....",
+        "RRRRRRRRRRRRRR",
+        "DDDDDDDDDDDDDD",
+        "DDKKKKKKKKKKDD",
+        "DDKRRRRRRRRKDD",
+        "DDKRRRRRRRRKDD",
+        "DDDDDDDDDDDDDD",
+      ],
+    };
+
+    function buildSprite(key, pxSize) {
+      const data = SPRITES[key];
+      if (!data) return null;
+      const grid = document.createElement("div");
+      grid.className = "sprite-grid";
+      grid.style.setProperty("--cols", data[0].length);
+      grid.style.setProperty("--rows", data.length);
+      grid.style.setProperty("--px", (pxSize || 3) + "px");
+      const frag = document.createDocumentFragment();
+      for (const row of data) {
+        for (const ch of row) {
+          const pixel = document.createElement("i");
+          if (ch === ".") {
+            pixel.style.background = "transparent";
+          } else {
+            pixel.className = "p-" + ch;
+          }
+          frag.appendChild(pixel);
+        }
+      }
+      grid.appendChild(frag);
+      return grid;
+    }
+
+    function buildAnimatedSprite(keyA, keyB, pxSize, wrapperClasses) {
+      const wrap = document.createElement("div");
+      wrap.className = "sprite-anim " + (wrapperClasses || "");
+      wrap.appendChild(buildSprite(keyA, pxSize));
+      if (keyB) wrap.appendChild(buildSprite(keyB, pxSize));
+      // reserve box size so animation overlays align
+      const first = wrap.firstChild;
+      wrap.style.width = first.style.getPropertyValue("--cols") * (pxSize || 3) + "px";
+      wrap.style.height = first.style.getPropertyValue("--rows") * (pxSize || 3) + "px";
+      wrap.style.width = (SPRITES[keyA][0].length * (pxSize || 3)) + "px";
+      wrap.style.height = (SPRITES[keyA].length * (pxSize || 3)) + "px";
+      return wrap;
+    }
+
+    (function mountSprites() {
+      const layer = document.getElementById("spriteLayer");
+      if (!layer) return;
+      const PX = 3;
+
+      // Two empty doghouses
+      const dh1 = document.createElement("div");
+      dh1.className = "sprite spr-doghouse-1";
+      dh1.appendChild(buildSprite("doghouse", PX));
+      layer.appendChild(dh1);
+
+      const dh2 = document.createElement("div");
+      dh2.className = "sprite spr-doghouse-2";
+      dh2.appendChild(buildSprite("doghouse", PX));
+      layer.appendChild(dh2);
+
+      // Sleeping Snoopy on doghouse with Zs
+      const sleeper = document.createElement("div");
+      sleeper.className = "sprite spr-sleeper";
+      sleeper.appendChild(buildSprite("sleeper", PX));
+      const zs = document.createElement("div");
+      zs.className = "zs";
+      zs.innerHTML = "<span>z</span><span>Z</span><span>z</span>";
+      sleeper.appendChild(zs);
+      layer.appendChild(sleeper);
+
+      // Walking Snoopy across the bottom
+      const walker = document.createElement("div");
+      walker.className = "sprite spr-walker";
+      const walkerInner = document.createElement("div");
+      walkerInner.className = "inner";
+      walkerInner.appendChild(buildAnimatedSprite("snoopy_a", "snoopy_b", PX, "walk"));
+      walker.appendChild(walkerInner);
+      layer.appendChild(walker);
+
+      // Flying Ace Snoopy patrolling
+      const ace = document.createElement("div");
+      ace.className = "sprite spr-ace";
+      const aceInner = document.createElement("div");
+      aceInner.className = "inner";
+      aceInner.appendChild(buildAnimatedSprite("ace_a", "ace_b", PX, "walk"));
+      ace.appendChild(aceInner);
+      layer.appendChild(ace);
+
+      // Two Woodstocks fluttering
+      const w1 = document.createElement("div");
+      w1.className = "sprite spr-woodstock-1";
+      w1.appendChild(buildAnimatedSprite("woodstock_a", "woodstock_b", PX, "flutter"));
+      layer.appendChild(w1);
+
+      const w2 = document.createElement("div");
+      w2.className = "sprite spr-woodstock-2";
+      w2.appendChild(buildAnimatedSprite("woodstock_a", "woodstock_b", PX, "flutter"));
+      layer.appendChild(w2);
+
+      // Dancing Snoopy with twinkling stars
+      const dancer = document.createElement("div");
+      dancer.className = "sprite spr-dancer";
+      const dancerInner = document.createElement("div");
+      dancerInner.className = "inner";
+      dancerInner.appendChild(buildSprite("dancer", PX));
+      dancer.appendChild(dancerInner);
+      const stars = document.createElement("div");
+      stars.className = "stars";
+      stars.innerHTML = "<i></i><i></i><i></i>";
+      dancer.appendChild(stars);
+      layer.appendChild(dancer);
+    })();
+  </script>
+</body>
+</html>
